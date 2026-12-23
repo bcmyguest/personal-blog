@@ -537,10 +537,19 @@ h1 {
 .fig > .sl-narrow {
   display: none;
 }
-.teaser > .sl-narrow {
-  display: grid;
+.teaser .sl-bar {
+  font-size: 12px;
+}
+.sl-note {
+  display: none;
+  margin-top: 14px;
+  color: var(--c-muted);
+  font-size: 15px;
 }
 
+.phones img {
+  border: 1px solid #34374a;
+}
 .phones {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -718,16 +727,28 @@ figcaption {
   }
 }
 
+@media (max-width: 1247px) {
+  .teaser > .sl-wide {
+    display: none;
+  }
+  .teaser > .sl-narrow {
+    display: grid;
+  }
+  .teaser .sl-bar {
+    font-size: 14px;
+  }
+  .sl-note {
+    display: block;
+  }
+}
+
 @media (max-width: 960px) {
-  .cols,
   .cols {
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
   .cols .first {
     order: -1;
-  }
-  .entry {
-    gap: 16px;
   }
   .chain {
     grid-auto-flow: row;
@@ -814,7 +835,7 @@ figcaption {
     padding-inline: 2px;
   }
   .matrix th:first-child {
-    width: 32%;
+    width: 27%;
   }
   .matrix thead th {
     font-size: 12.5px;

@@ -98,7 +98,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'openlayers-poc',
-    line: 'Shows emission sites and the areas observed around them on one map.',
+    line: 'Shows emission sites and observed areas on one map.',
     group: 'places',
     stack: 'TypeScript, React, OpenLayers, Redux',
     started: 'August 2025',
@@ -127,7 +127,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'hindsights-benchmark',
-    line: 'Tests agent memory split by person, organization and event.',
+    line: 'Tests whether an agent’s memory can point to where a fact came from.',
     group: 'sources',
     stack: 'Python, LangGraph, Hindsight, MLflow',
     started: 'October 2026',

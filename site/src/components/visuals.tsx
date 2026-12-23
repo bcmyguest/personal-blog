@@ -280,7 +280,13 @@ export const visuals: Record<string, Visual> = {
       </>
     ),
     caption: 'Output of the program for one sample session in four themes, drawn with its own colours. On a narrow screen you see its 36-column output, which drops the segments that do not fit.',
-    teaser: <StatusLines width="narrow" rows={3} />,
+    teaser: (
+      <>
+        <StatusLines width="wide" rows={3} />
+        <StatusLines width="narrow" rows={3} />
+        <p className="sl-note">In a narrow terminal like this one, cost and time are dropped.</p>
+      </>
+    ),
   },
   temmo: {
     figure: (
@@ -318,7 +324,7 @@ export const visuals: Record<string, Visual> = {
     figure: <WideImg src={map} near={mapDetail} alt="Map of the Texas coast around Houston. Blue squares are observed areas and coloured dots are sites, such as wells and pipeline junctions." />,
     caption: (
       <>
-        The map running with the small generated sample. Squares are observed areas, dots are sites. Map data ©{' '}
+        The map running with the small generated sample. Squares are observed areas, dots are sites. No emissions fall in this view. Map data ©{' '}
         <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
       </>
     ),
