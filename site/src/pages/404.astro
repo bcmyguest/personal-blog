@@ -1,0 +1,9 @@
+---
+import { NotFound } from '../components/NotFound';
+import Page from '../layouts/Page.astro';
+import { site } from '../site.config.mjs';
+---
+
+<Page title={`Page not found | ${site.name}`} description="This address has no page." card="home" noindex>
+  <NotFound />
+</Page>

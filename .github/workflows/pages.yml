@@ -1,15 +1,14 @@
-# Builds the Starlight site in site/ from docs/*.md and deploys it to GitHub Pages.
+# Builds the site in site/ and deploys it to GitHub Pages.
 # One-time: repo Settings -> Pages -> Source: GitHub Actions.
-# A custom domain: set SITE_URL to it and BASE_PATH to /.
-# `pnpm build` fails on a broken doc link, a failed theme contrast check, or a broken link in dist/.
-name: Deploy docs to GitHub Pages
+# To deploy to another address, set the repository variables SITE_URL and BASE_PATH.
+# `pnpm build` fails on a failed theme contrast check, or a broken link in dist/.
+name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
       - "site/**"
-      - "docs/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -52,8 +51,9 @@ jobs:
       - run: pnpm test
       - run: pnpm build
         env:
-          SITE_URL: https://${{ github.repository_owner }}.github.io
-          BASE_PATH: /${{ github.event.repository.name }}/
+          # Unset, the build uses the address in site/src/site.config.mjs.
+          SITE_URL: ${{ vars.SITE_URL }}
+          BASE_PATH: ${{ vars.BASE_PATH }}
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site/dist

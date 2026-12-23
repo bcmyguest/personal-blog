@@ -56,3 +56,8 @@ test('absolute URLs under the site origin and base are checked', () => {
   assert.equal(errors.length, 1);
   assert.match(errors[0], /og\.png/);
 });
+
+test('a sibling site on the same host is external', () => {
+  const d = dist({ 'index.html': `<a href="${ORIGIN}/other-project/">o</a>` });
+  assert.deepEqual(checkLinks(d, { base: BASE, origin: ORIGIN }).errors, []);
+});

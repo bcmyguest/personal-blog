@@ -1,0 +1,9 @@
+---
+import { Home } from '../components/Home';
+import Page from '../layouts/Page.astro';
+import { site } from '../site.config.mjs';
+---
+
+<Page title={site.title} description={site.description} card="home">
+  <Home />
+</Page>

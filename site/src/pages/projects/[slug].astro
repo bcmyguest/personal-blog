@@ -1,0 +1,13 @@
+---
+import { ProjectPage } from '../../components/ProjectPage';
+import { projects } from '../../data/projects';
+import Page from '../../layouts/Page.astro';
+import { site } from '../../site.config.mjs';
+
+export const getStaticPaths = () => projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+const { project } = Astro.props;
+---
+
+<Page title={`${project.slug} | ${site.name}`} description={project.line} card={project.slug}>
+  <ProjectPage project={project} />
+</Page>

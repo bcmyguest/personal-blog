@@ -1,20 +1,25 @@
 # CLAUDE.md
 
-personal-blog: Portfolio site: my open-source projects, one short page each
-
-`docs/*.md` holds the content; `site/` turns it into an Astro + Starlight site.
+personal-blog: the portfolio site at https://bcmyguest.com. Astro renders React
+components to static HTML; no React runs in the browser.
 
 ## Rules
 
-- Every page in `docs/` needs an entry in `PAGES` in
-  `site/scripts/lib/docs.mjs` (slug, source, sidebar group, title,
-  description). The array order is the sidebar order.
-- Link between pages with relative `.md` links (`[x](other.md)`); the sync
-  step rewrites them for the site and the build fails on a broken one.
-- Branding and URLs live in `site/src/site.config.mjs`; colours in
-  `site/src/theme.yml`. The theme generator rejects text below WCAG AA.
-- Never commit `site/src/generated/`, `site/src/content/docs/` or
-  `site/src/styles/tokens.css`: the build generates them.
+- A project needs an entry in `site/src/data/projects.ts` and a visual with the
+  same slug in `site/src/components/visuals.tsx`. The array order is the order
+  on the home page and of the "Next project" links.
+- Visuals show the real thing: output from a run, a screenshot, published data
+  or a diagram of how it works. Say in the caption when output is trimmed.
+- Describe only what the project's public README or code supports.
+- Name only public repositories.
+- Yellow (`mark`) is the one accent. It marks the part a project does.
+- Colours live in `site/src/theme.yml`; the build rejects text below WCAG AA.
+  Branding and URLs live in `site/src/site.config.mjs`.
+- `site/src/data/statusline.json` holds output of `powerline-claude`;
+  `statusline-subset.woff2` holds only the glyphs that output uses.
+- After changing a project's name or line, run `pnpm build && pnpm og` and
+  commit `site/public/og/`.
+- Never commit `site/src/styles/tokens.css`: the build generates it.
 
 ## Commands
 
@@ -22,7 +27,9 @@ personal-blog: Portfolio site: my open-source projects, one short page each
 cd site
 pnpm install --frozen-lockfile
 pnpm test
-pnpm build    # sync + theme + astro build + link check
+pnpm typecheck
+pnpm build    # theme + astro build + link check
+pnpm og       # link-preview images; needs Chrome or CHROME=/path
 ```
 
 `pages.yml` deploys `main` to GitHub Pages; `ci.yml` builds pull requests.
