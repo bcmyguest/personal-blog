@@ -47,11 +47,11 @@ const PICKS = [
 ];
 
 const TEMPLATES: { name: string; makes: string; deps: boolean; release: boolean; pages: boolean }[] = [
-  { name: 'rust-cli', makes: 'Rust command-line tool', deps: true, release: true, pages: false },
+  { name: 'rust-cli', makes: 'Rust tool', deps: true, release: true, pages: false },
   { name: 'node-package', makes: 'npm package', deps: true, release: true, pages: false },
   { name: 'python-package', makes: 'Python package', deps: true, release: true, pages: false },
   { name: 'skills-pack', makes: 'Agent skills', deps: true, release: true, pages: false },
-  { name: 'docs-site', makes: 'Documentation site', deps: true, release: false, pages: true },
+  { name: 'docs-site', makes: 'Docs website', deps: true, release: false, pages: true },
 ];
 
 const PLAYBOOKS = [
@@ -505,7 +505,7 @@ export const visuals: Record<string, Visual> = {
             <th scope="col">Template</th>
             <th scope="col">CI</th>
             <th scope="col">Updates</th>
-            <th scope="col">Releases</th>
+            <th scope="col">Release</th>
             <th scope="col">Site</th>
           </tr>
         </thead>

@@ -722,7 +722,8 @@ figcaption {
 }
 
 @media (pointer: coarse) {
-  .catalog dd a {
+  .catalog dd a,
+  .matrix tbody a {
     padding-block: 11px;
   }
 }
@@ -847,5 +848,17 @@ figcaption {
   .foot,
   .next {
     margin-top: 64px;
+  }
+}
+
+@media (max-width: 374px) {
+  .fig:has(.matrix) {
+    --pad: 10px;
+  }
+  .matrix th:first-child {
+    width: 21%;
+  }
+  .matrix thead th:not(:first-child) {
+    letter-spacing: -0.03em;
   }
 }
