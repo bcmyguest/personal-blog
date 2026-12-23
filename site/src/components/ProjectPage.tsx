@@ -1,19 +1,19 @@
 import { href } from '../lib';
-import { MOMENTS, projects, type Project } from '../data/projects';
+import { GROUPS, projects, type Project } from '../data/projects';
 import { visuals } from './visuals';
 
-/** Figures too long to put before the text on a phone. */
-const TALL = ['personal-skills', 'temmo'];
+/** Figures that stay after the text on a phone: long, or with links whose tab order must match. */
+const TALL = ['config', 'personal-skills', 'smarter-compact', 'temmo', 'templates'];
 
 export function ProjectPage({ project }: { project: Project }) {
   const v = visuals[project.slug];
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const moment = MOMENTS.find((m) => m.id === project.moment)!;
+  const group = GROUPS.find((g) => g.id === project.group)!;
   return (
     <main id="main" className="wrap project">
       <header>
         <p className="where">
-          <a href={href(`#${moment.id}`)}>{moment.when}</a>
+          <a href={href(`#${group.id}`)}>{group.title}</a>
         </p>
         <h1>{project.slug}</h1>
         <p className="lead">{project.line}</p>

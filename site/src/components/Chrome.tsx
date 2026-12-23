@@ -3,7 +3,7 @@ import { site } from '../site.config.mjs';
 
 export function TopBar() {
   return (
-    <div className="wrap topbar">
+    <header className="wrap topbar">
       <a className="home" href={href()}>
         {site.name}
       </a>
@@ -13,7 +13,7 @@ export function TopBar() {
         </button>
         <a href={site.profileUrl}>GitHub</a>
       </div>
-    </div>
+    </header>
   );
 }
 

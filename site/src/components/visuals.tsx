@@ -1,19 +1,27 @@
 import type { ReactNode } from 'react';
 import type { ImageMetadata } from 'astro';
-import temmoGraph from '../assets/temmo-graph.webp';
-import temmoTasks from '../assets/temmo-tasks.webp';
-import temmoTeam from '../assets/temmo-team.webp';
-import spMap from '../assets/switchplinth-map.webp';
+import calendar from '../assets/calendar.webp';
+import calendarMonth from '../assets/calendar-month.webp';
+import map from '../assets/map.webp';
+import mapCard from '../assets/map-card.webp';
+import mapDetail from '../assets/map-detail.webp';
+import nvim from '../assets/nvim.webp';
+import nvimFind from '../assets/nvim-find.webp';
+import temmoAllowed from '../assets/temmo-allowed.webp';
+import temmoAsk from '../assets/temmo-ask.webp';
+import temmoCard from '../assets/temmo-card.webp';
+import onceDark from '../assets/oncebitten-dark.svg';
+import onceLight from '../assets/oncebitten.svg';
+import spCard from '../assets/switchplinth-card.webp';
 import spChoice from '../assets/switchplinth-choice.webp';
-import spPanel from '../assets/switchplinth-panel.webp';
 import statusline from '../data/statusline.json';
-import { Bars, Capture, Flow, type Line } from './primitives';
+import { Bars, Capture, Chain, Flow, type Line } from './primitives';
 
 export interface Visual {
   figure: ReactNode;
   caption: ReactNode;
   /** Short version for the home page. */
-  teaser?: ReactNode;
+  teaser: ReactNode;
 }
 
 const SKILLS: [string, string[]][] = [
@@ -31,12 +39,26 @@ const SKILLS: [string, string[]][] = [
   ['Ops', ['add-ansible-role', 'debug-lemonade']],
 ];
 
+const PICKS = [
+  ['Check a diff', 'audit-agent-diff'],
+  ['Find a cause', 'diagnose-failure'],
+  ['Test an idea', 'plan-experiment'],
+  ['Get a second opinion', 'independent-review'],
+];
+
 const TEMPLATES: { name: string; makes: string; deps: boolean; release: boolean; pages: boolean }[] = [
   { name: 'rust-cli', makes: 'Rust command-line tool', deps: true, release: true, pages: false },
   { name: 'node-package', makes: 'npm package', deps: true, release: true, pages: false },
   { name: 'python-package', makes: 'Python package', deps: true, release: true, pages: false },
   { name: 'skills-pack', makes: 'Agent skills', deps: true, release: true, pages: false },
   { name: 'docs-site', makes: 'Documentation site', deps: true, release: false, pages: true },
+];
+
+const PLAYBOOKS = [
+  ['nvim.yml', 'Editor, shell and command-line tools'],
+  ['coding.yml', 'Docker and coding tools'],
+  ['ai-inference.yml', 'Local AI models and a chat page'],
+  ['personal.yml', 'A script that picks the kernel to boot'],
 ];
 
 const COMPACT_BARS = [
@@ -65,8 +87,33 @@ const SKI: Line[] = [
   { text: 'threshold -2.50', kind: 'dim' },
 ];
 
-const Img = ({ src, alt, className }: { src: ImageMetadata; alt: string; className?: string }) => (
-  <img src={src.src} width={src.width} height={src.height} alt={alt} className={className} decoding="async" />
+const Img = ({ src, alt, first }: { src: ImageMetadata; alt: string; first?: boolean }) => (
+  <img src={src.src} width={src.width} height={src.height} alt={alt} decoding="async" fetchPriority={first ? 'high' : undefined} />
+);
+
+const Logo = ({ light, dark, alt }: { light: ImageMetadata; dark: ImageMetadata; alt: string }) => (
+  <div className="logo">
+    <img className="on-light" src={light.src} width={96} height={96} alt={alt} />
+    <img className="on-dark" src={dark.src} width={96} height={96} alt={alt} />
+  </div>
+);
+
+/** A wide picture that swaps for a closer one on a phone, so its text stays readable. */
+const WideImg = ({ src, near, alt }: { src: ImageMetadata; near: ImageMetadata; alt: string }) => (
+  <a href={src.src}>
+    <picture>
+      <source media="(max-width: 760px)" srcSet={near.src} width={near.width} height={near.height} />
+      <Img src={src} alt={alt} />
+    </picture>
+    <span className="sr">Open the wide picture</span>
+  </a>
+);
+
+const FullSize = (props: { src: ImageMetadata; alt: string }) => (
+  <a href={props.src.src}>
+    <Img {...props} />
+    <span className="sr">Open at full size</span>
+  </a>
 );
 
 const LazyImg = ({ src, alt }: { src: ImageMetadata; alt: string }) => (
@@ -118,11 +165,18 @@ const Has = ({ yes }: { yes: boolean }) => (
   </td>
 );
 
+const oncebitten = (
+  <>
+    <Logo light={onceLight} dark={onceDark} alt="oncebitten logo: a cookie with a bite taken out" />
+    <Capture lines={ONCEBITTEN} label="Terminal output of oncebitten check, before and after the fix" />
+  </>
+);
+
 export const visuals: Record<string, Visual> = {
   oncebitten: {
-    figure: <Capture lines={ONCEBITTEN} label="Terminal output of oncebitten check, before and after the fix" />,
-    caption: 'Real output from oncebitten 0.8.2 in a small test repo. The rule catches a banned call, the check fails, and the push stops. The exit codes are written in.',
-    teaser: <Capture lines={ONCEBITTEN.slice(0, 3)} label="oncebitten check reports a banned call and exits 1" />,
+    figure: oncebitten,
+    caption: 'Real output from oncebitten 0.8.2 in a small test repo. The rule catches a banned call and the check fails, which stops a push. The comment and exit codes are written in.',
+    teaser: oncebitten,
   },
   'assisted-by': {
     figure: (
@@ -139,7 +193,17 @@ export const visuals: Record<string, Visual> = {
         ]}
       />
     ),
-    caption: 'Real output from the hook, trimmed to the reason. The hook also prints the line to add.',
+    caption: 'Real output from the hook, trimmed to the reason. The comment and exit code are written in. The hook also prints the line to add.',
+    teaser: (
+      <Capture
+        label="The commit hook blocks a commit that does not credit the AI"
+        lines={[
+          { text: '$ git commit -m "fix: retry on 503"', kind: 'cmd' },
+          { text: 'Commit blocked by git-attribution guard (kernel attribution policy):' },
+          { text: '  - missing `Assisted-by: Claude:<model-id>` trailer', kind: 'mark' },
+        ]}
+      />
+    ),
   },
   huddle: {
     figure: (
@@ -154,7 +218,7 @@ export const visuals: Record<string, Visual> = {
         ]}
       />
     ),
-    caption: 'Real output from two agents in a test repo called shop, with the timestamps removed.',
+    caption: 'Real output from two agents in a test repo called shop, with the timestamps removed. The first line is a note.',
     teaser: (
       <Capture
         label="A huddle update shown to the frontend agent"
@@ -178,7 +242,7 @@ export const visuals: Record<string, Visual> = {
         ]}
       />
     ),
-    caption: 'Real scores from ski 0.9.0 over my 34 public skills, trimmed to the top results. The first prompt gets one skill. The second gets none, because nothing passes the cutoff.',
+    caption: 'Real scores from ski 0.9.0 over my 34 public skills, trimmed to the top results. Higher is better. The first prompt gets one skill. The second gets none, because nothing passes the cutoff.',
     teaser: <Capture lines={SKI} label="ski picks sanity-check-numbers for a question about accuracy" />,
   },
   'personal-skills': {
@@ -197,6 +261,16 @@ export const visuals: Record<string, Visual> = {
       </dl>
     ),
     caption: 'All 34 skills, grouped as in the repo. Each name links to its folder.',
+    teaser: (
+      <dl className="picks">
+        {PICKS.map(([job, names]) => (
+          <div key={job}>
+            <dt>{job}</dt>
+            <dd>{names}</dd>
+          </div>
+        ))}
+      </dl>
+    ),
   },
   'powerline-claude': {
     figure: (
@@ -211,12 +285,49 @@ export const visuals: Record<string, Visual> = {
   temmo: {
     figure: (
       <div className="phones">
-        <Img src={temmoTasks} alt="Tasks screen in temmo. A card asks: Should C clear only the last entry, or everything? Two buttons offer the answers." />
-        <Img src={temmoTeam} alt="Teams screen in temmo. A graph shows work passing from lead to implementer to reviewer, with the implementer active." />
+        <FullSize src={temmoAsk} alt="Chat in temmo on a phone. The agent has written an export and asks for permission to run npm test. The card has an Allow and a Deny button." />
+        <FullSize src={temmoAllowed} alt="The same chat after Allow: the card is marked answered and reads Answer sent, waiting for the agent." />
       </div>
     ),
-    caption: 'The phone app on a demo project. First: an agent asks a question and waits for your answer; the outline was added to the screenshot. Second: a team of three at work.',
-    teaser: <LazyImg src={temmoGraph} alt="Team graph in temmo: lead, implementer and reviewer, with the implementer active" />,
+    caption: 'The phone app, with a made-up project. First: the agent asks to run the tests. Second: you tapped Allow, and the answer is on its way back.',
+    teaser: <Img src={temmoCard} alt="A coding agent asks on the phone for permission to run npm test, with an Allow and a Deny button." first />,
+  },
+  config: {
+    figure: (
+      <>
+        <WideImg src={nvim} near={nvimFind} alt="Neovim with this setup: the list of language servers it installs, with syntax colours and a status line, or the file finder on a small screen." />
+        <dl className="picks playbooks">
+          {PLAYBOOKS.map(([name, does]) => (
+            <div key={name}>
+              <dt>{does}</dt>
+              <dd>{name}</dd>
+            </div>
+          ))}
+        </dl>
+      </>
+    ),
+    caption: 'Neovim running this setup on the repo itself, drawn from the terminal’s own output. Below it, four of the playbooks and what they install.',
+    teaser: <LazyImg src={nvimFind} alt="The file finder in Neovim, searching this repo for plugins/lsp" />,
+  },
+  'local-bnb': {
+    figure: <WideImg src={calendar} near={calendarMonth} alt="Booking calendar. Red days with a line through them are Airbnb bookings, blue days are private ones." />,
+    caption: 'The calendar with the repo’s sample bookings. Red days come from the Airbnb file, blue days from the owner’s own.',
+    teaser: <LazyImg src={calendarMonth} alt="May 2026 in the calendar: red days are Airbnb bookings, blue days are private ones" />,
+  },
+  'openlayers-poc': {
+    figure: <WideImg src={map} near={mapDetail} alt="Map of the Texas coast around Houston. Blue squares are observed areas and coloured dots are sites, such as wells and pipeline junctions." />,
+    caption: (
+      <>
+        The map running with the small generated sample. Squares are observed areas, dots are sites. Map data ©{' '}
+        <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+      </>
+    ),
+    teaser: (
+      <>
+        <LazyImg src={mapCard} alt="Map around Houston with blue squares for observed areas and coloured dots for sites" />
+        <p className="credit">Map data © OpenStreetMap contributors</p>
+      </>
+    ),
   },
   wteam: {
     figure: (
@@ -248,10 +359,10 @@ export const visuals: Record<string, Visual> = {
         label="Ticket list at the end of a recorded wteam run"
         lines={[
           { text: 'wteam · tickets', kind: 'dim' },
-          { text: '✓ 01  Tracer bullet  [done]' },
-          { text: '✓ 02  Parser         [done]' },
-          { text: '✓ 03  Renderer       [done]' },
-          { text: '✓ 04  CLI glue       [done]' },
+          { text: '✓ 01  Tracer bullet  reviewer.1' },
+          { text: '✓ 02  Parser         reviewer.1' },
+          { text: '✓ 03  Renderer       reviewer.2' },
+          { text: '✓ 04  CLI glue       reviewer.1' },
         ]}
       />
     ),
@@ -288,6 +399,16 @@ export const visuals: Record<string, Visual> = {
       />
     ),
     caption: 'What the plugin does before each request. Yellow marks the step it adds.',
+    teaser: (
+      <Chain
+        label="What happens before each model request"
+        steps={[
+          { title: 'Stored session', detail: 'Never changes' },
+          { title: 'A copy in a file', detail: 'The model edits it', hot: true },
+          { title: 'Next request', detail: 'Sends the edited copy' },
+        ]}
+      />
+    ),
   },
   openmem: {
     figure: (
@@ -295,12 +416,22 @@ export const visuals: Record<string, Visual> = {
         label="How openmem connects sources, memory and agents"
         steps={[
           { title: 'Your sources', detail: 'Git repos, Obsidian vaults, notes, papers, bookmarks, feeds', then: 'indexed' },
-          { title: 'One memory provider', detail: 'Hindsight by default, or mem0, or Cognee', hot: true, then: 'recalled and added to through MCP tools' },
+          { title: 'One memory provider', detail: 'Hindsight by default, or mem0, or Cognee', hot: true, then: 'recalled', back: 'saved' },
           { title: 'Your coding agents', detail: 'Claude Code, Codex, Cursor, OpenCode. Hooks recall when a session starts and save when it ends.' },
         ]}
       />
     ),
     caption: 'You can swap the yellow part without changing the agents or the sources.',
+    teaser: (
+      <Chain
+        label="How openmem connects sources, memory and agents"
+        steps={[
+          { title: 'Your sources', detail: 'Repos, notes, papers' },
+          { title: 'One memory', detail: 'Swap the provider', hot: true },
+          { title: 'Your agents', detail: 'Recall and save' },
+        ]}
+      />
+    ),
   },
   baton: {
     figure: (
@@ -324,22 +455,37 @@ export const visuals: Record<string, Visual> = {
         ]}
       />
     ),
-    caption: 'The headings are the ones in the handoff template. “Ruled out” stops the next session from testing the same dead ends.',
+    caption: 'These are the parts of the handoff template, two of them reworded. “Ruled out” stops the next session from testing the same dead ends.',
+    teaser: (
+      <Chain
+        label="How baton passes a session on"
+        steps={[
+          { title: 'Session one', detail: 'Runs out of time' },
+          { title: 'Handoff file', detail: 'Facts, ruled out, next step', hot: true },
+          { title: 'Session two', detail: 'Picks it up' },
+        ]}
+      />
+    ),
   },
   switchplinth: {
     figure: (
-      <div className="wide-shot">
-        <Img className="only-wide" src={spMap} alt="switchplinth map of a food delivery system. A side panel swaps Apache Kafka for Amazon SQS and lists what changes, with links to the source passage." />
-        <Img className="only-narrow" src={spPanel} alt="switchplinth What-if panel: Amazon SQS is selected instead of Apache Kafka for event delivery, with a link to the source passage." />
+      <div className="narrow-shot">
+        <Img src={spChoice} alt="switchplinth What-if panel: Apache Kafka is not selected and Amazon SQS is selected for event delivery, each with a link to its source passage." />
       </div>
     ),
-    caption: 'The What-if view on the food delivery demo that ships with the repo. The panel tries Amazon SQS in place of Kafka: 6 changes, 1 decision affected.',
-    teaser: <LazyImg src={spChoice} alt="switchplinth What-if panel trying Amazon SQS in place of Apache Kafka" />,
+    caption: 'Part of the What-if panel, on the food delivery demo that ships with the repo. Trying Amazon SQS in place of Kafka makes 6 changes to the map and affects 1 decision.',
+    teaser: <LazyImg src={spCard} alt="switchplinth What-if panel: Amazon SQS is selected for event delivery, with its trade-offs and a link to the source passage." />,
   },
   'hindsights-benchmark': {
     figure: (
       <>
         <p className="fig-title">Test questions where the right source passage was opened</p>
+        {hindsights}
+      </>
+    ),
+    teaser: (
+      <>
+        <p className="fig-title">Questions where the right source was opened</p>
         {hindsights}
       </>
     ),
@@ -372,6 +518,16 @@ export const visuals: Record<string, Visual> = {
           ))}
         </tbody>
       </table>
+    ),
+    teaser: (
+      <dl className="picks">
+        {TEMPLATES.map((t) => (
+          <div key={t.name}>
+            <dt>{t.makes}</dt>
+            <dd>{t.name}</dd>
+          </div>
+        ))}
+      </dl>
     ),
     caption: 'What each template ships: CI with commit hooks, dependency updates, a release workflow, a site deploy. A filled square means it is included. Names link to the repos.',
   },

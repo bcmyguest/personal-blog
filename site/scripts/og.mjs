@@ -19,8 +19,9 @@ const css = readFileSync(new URL(`_astro/${cssFile}`, DIST), 'utf8').replace(/ur
   return `url(data:font/woff2;base64,${readFileSync(new URL(`_astro/${f}`, DIST)).toString('base64')})`;
 });
 
-const pages = [['home', 'Tools for coding agents', 'Fifteen open-source projects, one short page each.']];
-for (const slug of readdirSync(new URL('projects/', DIST))) {
+const slugs = readdirSync(new URL('projects/', DIST));
+const pages = [['home', 'I build tools to make my life easier.', `${slugs.length} projects, one short page each.`]];
+for (const slug of slugs) {
   const html = readFileSync(new URL(`projects/${slug}/index.html`, DIST), 'utf8');
   pages.push([slug, slug, text(html, /<p class="lead">(.*?)<\/p>/s)]);
 }

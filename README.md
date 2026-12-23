@@ -1,7 +1,7 @@
 # personal-blog
 
-The portfolio site at [bcmyguest.com](https://bcmyguest.com): my open-source
-projects, one short page each.
+The portfolio site at [bcmyguest.com](https://bcmyguest.com): the tools
+I build to make my life easier, one short page each.
 
 Built with React and [Astro](https://astro.build), which renders every page to
 static HTML. Started from

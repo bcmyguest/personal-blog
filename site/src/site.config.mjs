@@ -5,8 +5,8 @@
 
 export const site = {
   name: 'bcmyguest',
-  title: 'bcmyguest: tools for coding agents',
-  description: 'Open-source tools for coding agents by bcmyguest: memory, review, context, sandboxed teams and commit checks, with a short page for each.',
+  title: 'bcmyguest: tools to make my life easier',
+  description: 'Tools I build to make my life easier: machine setup, project templates, maps, a booking calendar, and helpers for coding agents. Each has a short page.',
   repoUrl: 'https://github.com/bcmyguest/personal-blog',
   profileUrl: 'https://github.com/bcmyguest',
   siteUrl: 'https://bcmyguest.com',

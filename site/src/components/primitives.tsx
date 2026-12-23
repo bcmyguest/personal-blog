@@ -50,6 +50,20 @@ export function Flow({ steps, label }: { steps: Step[]; label: string }) {
   );
 }
 
+/** Small left-to-right version of Flow for the home page; it stacks when narrow. */
+export function Chain({ steps, label }: { steps: Pick<Step, 'title' | 'detail' | 'hot'>[]; label: string }) {
+  return (
+    <ol className="chain" aria-label={label}>
+      {steps.map((s) => (
+        <li key={s.title} className={s.hot ? 'hot' : undefined}>
+          <strong>{s.title}</strong>
+          <span>{s.detail}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function Bars({ rows, label }: { rows: { name: string; value: number; hot?: boolean }[]; label: string }) {
   return (
     <ul className="bars" aria-label={label}>
