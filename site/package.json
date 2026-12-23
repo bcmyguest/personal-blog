@@ -1,7 +1,7 @@
 {
-  "name": "template-docs-site-site",
+  "name": "personal-blog-site",
   "version": "0.0.0",
-  "description": "Docs site for template-docs-site (Astro + Starlight).",
+  "description": "Docs site for personal-blog (Astro + Starlight).",
   "private": true,
   "type": "module",
   "scripts": {

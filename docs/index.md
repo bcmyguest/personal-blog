@@ -1,5 +1,5 @@
-# template-docs-site
+# personal-blog
 
-__DESCRIPTION__
+Portfolio site: my open-source projects, one short page each
 
 - [Getting started](getting-started.md): install and first run.

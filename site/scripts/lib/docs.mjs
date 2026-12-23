@@ -13,9 +13,9 @@ export const PAGES = [
     slug: '',
     source: 'docs/index.md',
     group: 'Start',
-    title: 'template-docs-site',
+    title: 'personal-blog',
     label: 'Overview',
-    description: '__DESCRIPTION__',
+    description: 'Portfolio site: my open-source projects, one short page each',
   },
   {
     slug: 'getting-started',
@@ -102,7 +102,7 @@ export function rewriteLinks(md, { sourcePath, published, kindOf, repoUrl, branc
  * Point relative `media/...` URLs in HTML attributes (src, srcset, poster) at
  * the copy the build publishes under `basePath`, so they resolve from any page depth.
  * @param {string} md
- * @param {string} basePath e.g. /template-docs-site/
+ * @param {string} basePath e.g. /personal-blog/
  */
 export function localizeMedia(md, basePath) {
   const base = basePath.replace(/\/?$/, '/');

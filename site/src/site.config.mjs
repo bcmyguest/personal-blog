@@ -5,12 +5,12 @@
 // BASE_PATH=/ for a custom domain at the root.
 
 export const site = {
-  name: 'template-docs-site',
-  tagline: '__DESCRIPTION__',
-  description: '__DESCRIPTION__',
-  repoUrl: 'https://github.com/bcmyguest/template-docs-site',
+  name: 'personal-blog',
+  tagline: 'Portfolio site: my open-source projects, one short page each',
+  description: 'Portfolio site: my open-source projects, one short page each',
+  repoUrl: 'https://github.com/bcmyguest/personal-blog',
   /** Branch that source links in the docs point at. */
   branch: 'main',
   siteUrl: 'https://bcmyguest.github.io',
-  basePath: '/template-docs-site/',
+  basePath: '/personal-blog/',
 };

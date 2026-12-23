@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-template-docs-site: __DESCRIPTION__
+personal-blog: Portfolio site: my open-source projects, one short page each
 
 `docs/*.md` holds the content; `site/` turns it into an Astro + Starlight site.
 

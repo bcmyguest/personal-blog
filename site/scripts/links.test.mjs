@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { checkLinks } from './lib/links.mjs';
 
-const BASE = '/template-docs-site/';
+const BASE = '/personal-blog/';
 const ORIGIN = 'https://bcmyguest.github.io';
 
 function dist(files) {
