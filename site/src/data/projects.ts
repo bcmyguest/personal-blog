@@ -42,7 +42,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'oncebitten',
-    line: 'Turns a mistake your coding agent repeats into a rule that git enforces.',
+    line: 'Turns a correction into a rule that acts in your agent and at git push.',
     group: 'agents',
     stack: 'Rust',
     started: 'November 2026',
@@ -50,7 +50,8 @@ export const projects: Project[] = [
     site: { label: 'oncebitten.dev', url: 'https://oncebitten.dev/' },
     body: [
       'You correct an agent, and a later session makes the same mistake again.',
-      'oncebitten records corrections, reverts and failing tests on your machine. When the same mistake appears in two sessions, or you state a rule once, it proposes a check. You approve it, and from then on the check runs before every push and in CI.',
+      'oncebitten records corrections, reverts and failing tests on your machine. When the same mistake appears in two sessions, or you state a rule once, it proposes a rule. You approve it, and the rule then acts through the agent’s hooks, at git push and in CI.',
+      'In the agent, a rule can refuse a command before it runs or report a bad edit right after it is made. At git push, a bad edit stops the push.',
       'It captures from Claude Code, Codex, Copilot, Cursor, OpenCode and Pi.',
     ],
     note: 'Pre-alpha: it works, but expect changes.',
