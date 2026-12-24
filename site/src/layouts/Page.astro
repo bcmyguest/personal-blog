@@ -66,6 +66,38 @@ const image = new URL(href(`og/${card}.png`), Astro.site).href;
       system.addEventListener('change', label);
       label();
       button.hidden = false;
+
+      // Loops play while on screen, until the reader presses Pause.
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const seen = new IntersectionObserver(
+        (entries) => {
+          for (const { target, isIntersecting } of entries) {
+            const video = target as HTMLVideoElement;
+            if (!isIntersecting) video.pause();
+            else if (video.dataset.held === undefined) video.play().catch(() => {});
+          }
+        },
+        { threshold: 0.4 },
+      );
+      for (const loop of document.querySelectorAll('.loop')) {
+        const video = loop.querySelector('video')!;
+        const toggle = loop.querySelector('button')!;
+        video.muted = true;
+        video.controls = false;
+        if (calm) video.dataset.held = '';
+        for (const event of ['play', 'pause']) video.addEventListener(event, () => (toggle.textContent = video.paused ? 'Play' : 'Pause'));
+        toggle.addEventListener('click', () => {
+          if (video.paused) {
+            delete video.dataset.held;
+            void video.play();
+          } else {
+            video.dataset.held = '';
+            video.pause();
+          }
+        });
+        toggle.hidden = false;
+        seen.observe(video);
+      }
     </script>
   </body>
 </html>

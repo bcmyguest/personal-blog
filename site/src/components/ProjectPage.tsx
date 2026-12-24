@@ -1,5 +1,6 @@
 import { href } from '../lib';
 import { projects, type Project } from '../data/projects';
+import { Parts } from './Parts';
 import { Cookie, visuals } from './visuals';
 
 export function ProjectPage({ project }: { project: Project }) {
@@ -11,21 +12,22 @@ export function ProjectPage({ project }: { project: Project }) {
         <h1>
           {project.slug}
           {project.slug === 'oncebitten' && <Cookie size={40} alt="" />}
+          {!project.repo && !project.parts && <span className="private">private</span>}
         </h1>
-        <ul className="links">
-          <li>
-            {project.repo ? (
-              <a href={project.repo}>{project.slug === 'templates' ? 'The repos on GitHub' : 'Code on GitHub'}</a>
-            ) : (
-              <span>The code is private</span>
+        {(project.repo || project.links) && (
+          <ul className="links">
+            {project.repo && (
+              <li>
+                <a href={project.repo}>Code on GitHub</a>
+              </li>
             )}
-          </li>
-          {project.site && (
-            <li>
-              <a href={project.site.url}>{project.site.label}</a>
-            </li>
-          )}
-        </ul>
+            {project.links?.map((l) => (
+              <li key={l.url}>
+                <a href={l.url}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="meta">{project.stack}</p>
         <p className="meta">Started {project.started}</p>
       </header>
@@ -33,6 +35,7 @@ export function ProjectPage({ project }: { project: Project }) {
         {project.body.map((p) => (
           <p key={p}>{p}</p>
         ))}
+        {project.parts && <Parts links={project.parts} />}
         {v && (
           <figure className={`fig-${project.slug}${v.wide ? ' wide' : ''}`}>
             {v.figure}

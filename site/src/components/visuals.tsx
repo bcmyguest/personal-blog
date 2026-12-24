@@ -5,11 +5,8 @@ import bnbPhoto from '../assets/bnb-photo.webp';
 import bnbWide from '../assets/bnb-wide.webp';
 import halGame from '../assets/hal-game.webp';
 import halGames from '../assets/hal-games.webp';
-import map from '../assets/map.webp';
-import mapDetail from '../assets/map-detail.webp';
 import onceDark from '../assets/oncebitten-dark.svg';
 import onceLight from '../assets/oncebitten.svg';
-import spDecision from '../assets/switchplinth-decision.webp';
 import onceFlowDark from '../assets/oncebitten-flow-dark.svg';
 import onceFlow from '../assets/oncebitten-flow.svg';
 import memory from '../assets/openmem-memory.webp';
@@ -30,7 +27,12 @@ import scratchPosterDark from '../assets/scratchpad-poster-dark.webp';
 import scratchVideo from '../assets/scratchpad.mp4?url';
 import spChanges from '../assets/switchplinth-changes.webp';
 import spPipeline from '../assets/switchplinth-pipeline.webp';
-import spMap from '../assets/switchplinth-map.webp';
+import spPhonePoster from '../assets/switchplinth-phone-poster.webp';
+import spPhone from '../assets/switchplinth-phone.mp4?url';
+import spPoster from '../assets/switchplinth-poster.webp';
+import spWorkflowPoster from '../assets/switchplinth-workflow-poster.webp';
+import spWorkflow from '../assets/switchplinth-workflow.mp4?url';
+import spVideo from '../assets/switchplinth.mp4?url';
 import temmoAllowed from '../assets/temmo-allowed.webp';
 import temmoAsk from '../assets/temmo-ask.webp';
 import temmoCard from '../assets/temmo-card.webp';
@@ -38,8 +40,8 @@ import temmoVideo from '../assets/temmo-demo.mp4?url';
 import temmoPoster from '../assets/temmo-poster.webp';
 import wteamVideo from '../assets/wteam-demo.mp4?url';
 import wteamPoster from '../assets/wteam-poster.webp';
-import wteamTickets from '../assets/wteam-tickets.webp';
-import wteamTicketsPhone from '../assets/wteam-tickets-phone.webp';
+import wteamPhonePoster from '../assets/wteam-phone-poster.webp';
+import wteamPhone from '../assets/wteam-phone.mp4?url';
 import statusline from '../data/statusline.json';
 
 export interface Visual {
@@ -70,9 +72,32 @@ const FullSize = (props: Picture) => (
   </a>
 );
 
-/** Starts only when the reader presses play, so nothing moves on its own. */
-const Video = ({ src, poster, label }: { src: string; poster: ImageMetadata; label: string }) => (
+interface Clip {
+  src: string;
+  poster: ImageMetadata;
+  label: string;
+}
+
+/** Starts only when the reader presses play. */
+const Video = ({ src, poster, label }: Clip) => (
   <video src={src} poster={poster.src} width={poster.width} height={poster.height} aria-label={label} controls muted playsInline preload="metadata" />
+);
+
+/** Replaces a GIF: `Page.astro` plays it while it is on screen, unless the reader asked for less motion. */
+const Loop = ({ src, poster, label }: Clip) => (
+  <div className="loop">
+    <video src={src} poster={poster.src} width={poster.width} height={poster.height} aria-label={label} controls loop muted playsInline preload="none" />
+    <button type="button" hidden>
+      Play
+    </button>
+  </div>
+);
+
+const Responsive = ({ wide, phone }: { wide: ReactNode; phone: ReactNode }) => (
+  <>
+    <div className="on-wide">{wide}</div>
+    <div className="on-phone">{phone}</div>
+  </>
 );
 
 const Themed = ({ light, dark }: { light: ReactNode; dark: ReactNode }) => (
@@ -112,7 +137,6 @@ export function StatusLines({ width, rows }: { width: 'wide' | 'narrow'; rows?: 
   );
 }
 
-const MAP_ALT = 'Map of the Texas coast around Houston. Blue squares are observed areas and coloured dots are sites, such as wells and pipeline junctions.';
 const MEMORY_ALT =
   'Diagram. Repos, notes, papers and feeds go through the openmem indexer into one memory provider (Hindsight, mem0 or Cognee). Claude Code, Codex, Cursor and OpenCode reach it through openmem’s MCP tools.';
 const FLOW_ALT =
@@ -122,9 +146,8 @@ const COMPACT_LABEL =
 
 const SCRATCH_LABEL =
   'Animated diagram, no sound. The agent writes its goal, status and decisions to a scratchpad, and the scratchpad goes back into the prompt after a trim.';
-const SP_MAP_ALT = 'Map of a food delivery system with a side panel. In the panel, event delivery has been switched from Apache Kafka to Amazon SQS.';
 const HAL_ALT =
-  'Two forecast cards. Green Bay has a 64% chance against Chicago, and Kansas City 71% against Denver. Each card has a projected score and the betting line.';
+  'Three forecast cards from HAL for week 16 of 2026. It picks Houston over Philadelphia at 66%, Chicago over Green Bay at 66% and Buffalo over Denver at 65%. Each card has recent results, a projected score and the betting line.';
 const BNB_ALT = 'Rental site for Heron Point Cottage, with drawings of a cottage by a lake.';
 
 const flow = <Themed light={<Img src={onceFlow} alt={FLOW_ALT} />} dark={<Img src={onceFlowDark} alt={FLOW_ALT} />} />;
@@ -132,28 +155,48 @@ const memoryDiagram = (
   <Themed light={<Img src={memoryWide} phone={memory} alt={MEMORY_ALT} />} dark={<Img src={memoryWideDark} phone={memoryDark} alt={MEMORY_ALT} />} />
 );
 const halCards = <Img src={halGames} phone={halGame} alt={HAL_ALT} />;
-const OSM = (
-  <>
-    Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
-  </>
+const wteamLoop = (
+  <Responsive
+    wide={
+      <Loop
+        src={wteamVideo}
+        poster={wteamPoster}
+        label="Terminal recording of wteam, 20 seconds, no sound. Four tickets are added, workers and reviewers pick them up, and all four end as done."
+      />
+    }
+    phone={
+      <Loop src={wteamPhone} poster={wteamPhonePoster} label="The ticket list in wteam, 20 seconds, no sound. Four tickets go from to do, through review, to done." />
+    }
+  />
+);
+const SP_LABEL = 'Recording of switchplinth, 5 seconds, no sound. Event delivery switches from Apache Kafka to Amazon SQS, and back.';
+const switchLoop = (
+  <Responsive wide={<Loop src={spVideo} poster={spPoster} label={SP_LABEL} />} phone={<Loop src={spPhone} poster={spPhonePoster} label={SP_LABEL} />} />
+);
+const compactLoop = (
+  <Themed
+    light={<Loop src={compactVideo} poster={compactPoster} label={COMPACT_LABEL} />}
+    dark={<Loop src={compactVideoDark} poster={compactPosterDark} label={COMPACT_LABEL} />}
+  />
 );
 
 /** Pictures on the home page, sized to be read there. */
 export const previews: Partial<Record<string, Visual>> = {
   temmo: { figure: <Img src={temmoCard} alt="A chat in temmo. The agent has written an export and asks to run npm test, with Allow and Deny buttons." /> },
   oncebitten: { figure: flow },
-  'HAL-Predictor': { figure: halCards, caption: 'Made-up numbers.', wide: true },
-  wteam: {
-    figure: <Img src={wteamTickets} phone={wteamTicketsPhone} alt="Terminal with wteam at the end of a run: four tickets, all marked done." />,
-    caption: 'A scripted demo, so the token counts mean nothing.',
-    wide: true,
-  },
+  'HAL-Predictor': { figure: halCards, wide: true },
+  wteam: { figure: wteamLoop, wide: true },
   openmem: { figure: memoryDiagram, wide: true },
   'smarter-compact': {
     figure: (
-      <Themed
-        light={<Img src={compactPoster} phone={compactPhone} alt="Diagram: old messages move from the model’s context to a saved transcript." />}
-        dark={<Img src={compactPosterDark} phone={compactPhoneDark} alt="Diagram: old messages move from the model’s context to a saved transcript." />}
+      <Responsive
+        wide={compactLoop}
+        phone={
+          <Themed
+            light={<Img src={compactPhone} alt="Diagram: old messages move from the model’s context to a saved transcript." />}
+            dark={<Img src={compactPhoneDark} alt="Diagram: old messages move from the model’s context to a saved transcript." />}
+          />
+        }
       />
     ),
     wide: true,
@@ -166,9 +209,8 @@ export const previews: Partial<Record<string, Visual>> = {
       </>
     ),
   },
-  'local-bnb': { figure: <Img src={bnbWide} phone={bnbPhoto} alt={BNB_ALT} />, caption: 'A made-up cottage.' },
-  switchplinth: { figure: <Img src={spMap} phone={spDecision} alt={SP_MAP_ALT} />, wide: true },
-  'openlayers-poc': { figure: <Img src={map} phone={mapDetail} alt={MAP_ALT} />, caption: OSM },
+  'local-bnb': { figure: <Img src={bnbWide} phone={bnbPhoto} alt={BNB_ALT} /> },
+  switchplinth: { figure: switchLoop, wide: true },
 };
 
 /** Pictures on project pages. Most come from the project's own repository. */
@@ -187,42 +229,29 @@ export const visuals: Partial<Record<string, Visual>> = {
         />
       </>
     ),
-    caption: 'First, answering an agent with made-up work. Then the demo from the repo, where two agents build a small calculator (30 seconds, no sound).',
+    caption: 'The two screenshots show an agent asking before it runs a command. The recording is the demo from the repo, where two agents build a small calculator.',
   },
   oncebitten: {
     figure: flow,
-    caption: 'What happens when a mistake repeats. Replay is where the draft gets tested on examples.',
+    caption: 'What happens when a mistake shows up again. In the replay step, the draft rule gets tried on examples before anyone relies on it.',
   },
-  wteam: {
-    figure: (
-      <Video
-        src={wteamVideo}
-        poster={wteamPoster}
-        label="Terminal recording of wteam, 20 seconds, no sound. Four tickets are added, workers and reviewers pick them up, and all four end as done."
-      />
-    ),
-    caption: 'Four tickets going through. The agents in this recording are scripted stand-ins, so the token counts mean nothing.',
-    wide: true,
-  },
+  wteam: { figure: wteamLoop, wide: true },
   openmem: {
     figure: memoryDiagram,
     wide: true,
   },
-  'HAL-Predictor': { figure: halCards, caption: 'Two games from the private site, with made-up numbers.', wide: true },
+  'HAL-Predictor': { figure: halCards, caption: 'Three of HAL’s picks for week 16 of the 2026 season.', wide: true },
   'smarter-compact': {
     figure: (
       <>
-        <Themed
-          light={<Video src={compactVideo} poster={compactPoster} label={COMPACT_LABEL} />}
-          dark={<Video src={compactVideoDark} poster={compactPosterDark} label={COMPACT_LABEL} />}
-        />
+        {compactLoop}
         <Themed
           light={<Video src={scratchVideo} poster={scratchPoster} label={SCRATCH_LABEL} />}
           dark={<Video src={scratchVideoDark} poster={scratchPosterDark} label={SCRATCH_LABEL} />}
         />
       </>
     ),
-    caption: 'First, what stays in the prompt and what gets moved out. Then the scratchpad: notes the agent keeps, which stay in the prompt after a trim.',
+    caption: 'The first one shows old messages moving out of the prompt. The second shows the scratchpad, where the agent keeps notes that stay in the prompt after a trim.',
     wide: true,
   },
   'local-bnb': {
@@ -238,12 +267,17 @@ export const visuals: Partial<Record<string, Visual>> = {
         </div>
       </>
     ),
-    caption: 'The cottage and the bookings are made up. Red days are Airbnb, blue days are private.',
+    caption: 'In the calendar, the red days are booked on Airbnb and the blue days are booked privately.',
   },
   switchplinth: {
     figure: (
       <>
-        <FullSize src={spMap} phone={spDecision} alt={SP_MAP_ALT} />
+        {switchLoop}
+        <Video
+          src={spWorkflow}
+          poster={spWorkflowPoster}
+          label="Recording of switchplinth, 20 seconds, no sound. A decision is written in Markdown, found by switchplinth, added to the map, and then switched to the other option."
+        />
         <Img
           src={spChanges}
           alt="List of changes after switching from Kafka to SQS: parts and relationships added and removed, and one requirement that is no longer met."
@@ -256,12 +290,7 @@ export const visuals: Partial<Record<string, Visual>> = {
         </div>
       </>
     ),
-    caption: 'The sample food delivery project with SQS picked instead of Kafka, the list of what that changes, and how the docs get turned into decisions.',
-    wide: true,
-  },
-  'openlayers-poc': {
-    figure: <FullSize src={map} phone={mapDetail} alt={MAP_ALT} />,
-    caption: <>The small sample, with made-up sites around Houston. {OSM}</>,
+    caption: 'This is the sample food delivery project. After the recordings, there’s the list of what changes when you pick SQS instead of Kafka, and how your docs get turned into decisions.',
     wide: true,
   },
   'powerline-claude': {
@@ -276,7 +305,7 @@ export const visuals: Partial<Record<string, Visual>> = {
         />
       </>
     ),
-    caption: 'Four themes, and a bar that gets shorter as the terminal does.',
+    caption: 'Four of the themes, and how the bar gets shorter as the terminal gets narrower.',
     wide: true,
   },
 };

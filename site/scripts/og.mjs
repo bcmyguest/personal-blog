@@ -18,7 +18,8 @@ const css = readFileSync(new URL(`_astro/${cssFile}`, DIST), 'utf8').replace(/ur
   return `url(data:font/woff2;base64,${readFileSync(new URL(`_astro/${f}`, DIST)).toString('base64')})`;
 });
 
-const slugs = readdirSync(new URL('projects/', DIST));
+// Old addresses only hold a redirect, so they get no card.
+const slugs = readdirSync(new URL('projects/', DIST)).filter((s) => !/http-equiv="refresh"/.test(readFileSync(new URL(`projects/${s}/index.html`, DIST), 'utf8')));
 const pages = [['home', 'Brandon Guest', description(readFileSync(new URL('index.html', DIST), 'utf8'))]];
 for (const slug of slugs) {
   const html = readFileSync(new URL(`projects/${slug}/index.html`, DIST), 'utf8');
