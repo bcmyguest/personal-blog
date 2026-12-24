@@ -463,6 +463,7 @@ nav button:hover,
   .bands .wrap {
     grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
     gap: 32px;
+    min-height: 272px;
   }
   .band h3 {
     font-size: 48px;

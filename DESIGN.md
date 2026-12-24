@@ -21,7 +21,7 @@ Dials: ENERGY 2 / RHYTHM 3 / MOTION 1.
 | Familjen Grotesk for everything | One plain family with a few odd letter shapes. Size and weight do the rest. |
 | No cards, shadows, gradients, pills or icons | Colour and type carry the page. |
 | Dark theme keeps the three colours, slightly deeper | They are the identity, and the text on them stays dark (light on HAL's green). |
-| Diagrams use their dark version in both themes | One file each, and they read well on every band colour. |
+| A diagram that has a dark version uses it in both themes | One file each, and they read well on every band colour. |
 | On a phone, pictures on project pages sit on a band that reaches both edges | The picture stays as large as the screen allows. |
 | Pictures come from the project's own repository where it has one that shows it working | The project already chose how to show itself. Promotion cards and text too small to read stay out. |
 | On project pages a project's own GIF plays while it is on screen, with a Pause button | The movement is the demo. It stops off screen, on pause, and never starts under reduced motion. Its poster is a full frame, so it also works as a still. |
@@ -34,7 +34,7 @@ rauno.me (very large plain type with room around it), leerob.com, mitchellh.com
 and jarredsumner.com (a short first-person start).
 
 Light and dark follow the system, with a button to change it. Text meets WCAG AA
-(checked by the build), and links and buttons that stand alone are 44 px high.
+(checked by the build), and links and buttons that stand alone are 44 px high on phones.
 
 ## Voice
 
