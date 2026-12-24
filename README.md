@@ -1,7 +1,7 @@
 # personal-blog
 
-The portfolio site at [bcmyguest.com](https://bcmyguest.com): the tools
-I build to make my life easier, one short page each.
+The portfolio site of Brandon Guest at [bcmyguest.com](https://bcmyguest.com):
+the tools I build when something annoys me twice, one short page each.
 
 Built with React and [Astro](https://astro.build), which renders every page to
 static HTML. Started from
@@ -10,7 +10,8 @@ static HTML. Started from
 ## Layout
 
 - `site/src/data/projects.ts`: the projects and their text.
-- `site/src/components/visuals.tsx`: one visual per project.
+- `site/src/components/visuals.tsx`: pictures of the projects that have
+  a real screen or a logo.
 - `site/src/theme.yml`: light and dark colours.
 - `site/scripts/`: theme generator, link checker, link-preview images.
 

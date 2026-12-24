@@ -11,7 +11,7 @@ const card = (title, line, css) => `<!doctype html><html data-theme="light"><sty
 body{width:1200px;height:630px;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 h1{font-size:${title.length > 16 ? 104 : 132}px;max-width:none;line-height:1}
 h1 mark{padding:0 .1em;margin-left:-.1em}p{font-size:40px;line-height:1.3;max-width:26em;margin-top:28px}b{font-size:30px}</style>
-<div><h1><mark>${title}</mark></h1><p>${line}</p></div><b>bcmyguest.com</b>`;
+<div><h1><mark>${title}</mark></h1><p>${line}</p></div><b>${title === 'Brandon Guest' ? '' : 'Brandon Guest, '}bcmyguest.com</b>`;
 
 mkdirSync(OUT, { recursive: true });
 const cssFile = readdirSync(new URL('_astro/', DIST)).find((f) => f.endsWith('.css'));
@@ -20,7 +20,7 @@ const css = readFileSync(new URL(`_astro/${cssFile}`, DIST), 'utf8').replace(/ur
 });
 
 const slugs = readdirSync(new URL('projects/', DIST));
-const pages = [['home', 'I build tools to make my life easier.', `${slugs.length} projects, one short page each.`]];
+const pages = [['home', 'Brandon Guest', text(readFileSync(new URL('index.html', DIST), 'utf8'), /<h1>(.*?)<\/h1>/s)]];
 for (const slug of slugs) {
   const html = readFileSync(new URL(`projects/${slug}/index.html`, DIST), 'utf8');
   pages.push([slug, slug, text(html, /<p class="lead">(.*?)<\/p>/s)]);

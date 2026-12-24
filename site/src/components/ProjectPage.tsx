@@ -1,19 +1,18 @@
 import { href } from '../lib';
-import { GROUPS, projects, type Project } from '../data/projects';
-import { visuals } from './visuals';
+import { projects, type Project } from '../data/projects';
+import { visuals, type Visual } from './visuals';
 
-/** Figures that stay after the text on a phone: long, or with links whose tab order must match. */
-const TALL = ['config', 'personal-skills', 'smarter-compact', 'temmo', 'templates'];
+/** Figures that stay after the text on a phone, because they are long. */
+const TALL = ['local-bnb', 'switchplinth', 'temmo'];
 
 export function ProjectPage({ project }: { project: Project }) {
-  const v = visuals[project.slug];
+  const v = visuals[project.slug] as Visual | undefined;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const group = GROUPS.find((g) => g.id === project.group)!;
   return (
     <main id="main" className="wrap project">
       <header>
         <p className="where">
-          <a href={href(`#${group.id}`)}>{group.title}</a>
+          <a href={href()}>All projects</a>
         </p>
         <h1>{project.slug}</h1>
         <p className="lead">{project.line}</p>
@@ -21,7 +20,7 @@ export function ProjectPage({ project }: { project: Project }) {
           {project.stack}. Started {project.started}.
         </p>
       </header>
-      <div className="cols">
+      <div className={v ? 'cols' : undefined}>
         <div className="prose">
           {project.body.map((p) => (
             <p key={p}>{p}</p>
@@ -29,7 +28,11 @@ export function ProjectPage({ project }: { project: Project }) {
           {project.note && <p className="note">{project.note}</p>}
           <ul className="links">
             <li>
-              <a href={project.repo}>{project.slug === 'templates' ? 'Templates on GitHub' : 'Source on GitHub'}</a>
+              {project.repo ? (
+                <a href={project.repo}>{project.slug === 'templates' ? 'Templates on GitHub' : 'Source on GitHub'}</a>
+              ) : (
+                <span>Code is private</span>
+              )}
             </li>
             {project.site && (
               <li>
@@ -38,10 +41,12 @@ export function ProjectPage({ project }: { project: Project }) {
             )}
           </ul>
         </div>
-        <figure className={TALL.includes(project.slug) ? undefined : 'first'}>
-          <div className={`fig fig-${project.slug}`}>{v.figure}</div>
-          <figcaption>{v.caption}</figcaption>
-        </figure>
+        {v && (
+          <figure className={TALL.includes(project.slug) ? undefined : 'first'}>
+            <div className={`fig fig-${project.slug}`}>{v.figure}</div>
+            {v.caption && <figcaption>{v.caption}</figcaption>}
+          </figure>
+        )}
       </div>
       <nav className="next" aria-label="More projects">
         <a href={href(`projects/${next.slug}/`)}>
@@ -49,7 +54,6 @@ export function ProjectPage({ project }: { project: Project }) {
           <strong>{next.slug}</strong>
           <span>{next.line}</span>
         </a>
-        <a href={href()}>All projects</a>
       </nav>
     </main>
   );
