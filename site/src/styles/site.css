@@ -159,7 +159,7 @@ figcaption,
 }
 .intro h1 {
   color: var(--c-mark);
-  font-size: clamp(56px, 13.2vw, 188px);
+  font-size: clamp(56px, calc((100vw - 80px) / 6.25), 192px);
   line-height: 0.9;
   letter-spacing: -0.035em;
 }
@@ -305,7 +305,8 @@ figcaption,
 .group-first .shown:not(.full) h3 {
   align-self: end;
 }
-.group-first .item-temmo {
+.group-first .item-temmo.shown {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   grid-template-rows: 1fr 1.2fr;
 }
 .group-first .item-oncebitten {
@@ -577,6 +578,7 @@ figcaption,
   .plate > .pair,
   .plate > .trio {
     grid-template-columns: minmax(0, 300px);
+    justify-content: center;
   }
   .on-wide,
   .page .sl-wide {

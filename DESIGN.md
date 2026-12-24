@@ -16,7 +16,7 @@ Dials: ENERGY 2 / RHYTHM 3 / MOTION 2.
 | temmo, oncebitten and HAL-Predictor each get a layout of their own | They are the three to read first, and a phone, a logo and a row of cards need different shapes. |
 | Other projects with a picture: words in a narrow left column, picture in a wide right one | The names line up down the left edge, so the page can be scanned. |
 | Projects without a picture: name on the left, note on the right, a line between | It is a list, on the same two columns. |
-| A picture with small text takes the full width (`wide`) | openmem's diagram and HAL's cards need it to be readable. |
+| A picture with small text takes the full width (`wide`) | openmem's diagram, HAL's cards and the wteam and switchplinth recordings need it to be readable. |
 | Diagrams use their dark version in both themes | The plate is always green, so the picture on it does not change. |
 | Bricolage Grotesque for headings | Its uneven, slightly wonky shapes have character at large sizes. |
 | Literata for text | It is made for reading, and the notes and posts are sentences. |

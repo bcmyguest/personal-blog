@@ -183,12 +183,12 @@ export const previews: Partial<Record<string, Visual>> = {
   temmo: { figure: temmoPhones },
   oncebitten: { figure: <Cookie size={320} alt="The oncebitten logo, a cookie with a bite out of it." /> },
   'HAL-Predictor': { figure: halCards, wide: true },
-  wteam: { figure: wteamLoop },
+  wteam: { figure: wteamLoop, wide: true },
   openmem: { figure: memoryDiagram, wide: true },
   'smarter-compact': { figure: compactLoop },
   'powerline-claude': { figure: statusLines },
   'local-bnb': { figure: <Img src={bnbWide} phone={bnbPhoto} alt={BNB_ALT} /> },
-  switchplinth: { figure: switchLoop },
+  switchplinth: { figure: switchLoop, wide: true },
 };
 
 /** Pictures on project pages. Most come from the project's own repository. */
