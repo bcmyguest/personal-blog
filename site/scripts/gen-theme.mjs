@@ -23,10 +23,11 @@ export const contrast = (a, b) => {
 
 const PAIRS = [
   ['ink', 'canvas'],
-  ['ink', 'panel'],
   ['muted', 'canvas'],
-  ['muted', 'panel'],
-  ['on-mark', 'mark'],
+  ['ink', 'neutral'],
+  ['on-colour', 'temmo'],
+  ['on-colour', 'oncebitten'],
+  ['on-hal', 'hal'],
 ];
 const failures = [];
 for (const [name, tokens] of [['light', light], ['dark', dark]]) {

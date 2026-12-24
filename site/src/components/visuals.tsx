@@ -4,27 +4,19 @@ import bnbCalendar from '../assets/bnb-calendar.webp';
 import bnbPhoto from '../assets/bnb-photo.webp';
 import bnbWide from '../assets/bnb-wide.webp';
 import halGame from '../assets/hal-game.webp';
+import halHome from '../assets/hal-home.webp';
 import halGames from '../assets/hal-games.webp';
 import onceDark from '../assets/oncebitten-dark.svg';
-import onceLight from '../assets/oncebitten.svg';
 import onceFlowDark from '../assets/oncebitten-flow-dark.svg';
-import onceFlow from '../assets/oncebitten-flow.svg';
-import memory from '../assets/openmem-memory.webp';
 import memoryDark from '../assets/openmem-memory-dark.webp';
-import memoryWide from '../assets/openmem-memory-wide.webp';
 import memoryWideDark from '../assets/openmem-memory-wide-dark.webp';
 import widths from '../assets/powerline-widths.webp';
 import widthsNarrow from '../assets/powerline-widths-narrow.webp';
 import compactVideoDark from '../assets/smarter-compact-dark.mp4?url';
-import compactPhone from '../assets/smarter-compact-phone.webp';
 import compactPhoneDark from '../assets/smarter-compact-phone-dark.webp';
-import compactPoster from '../assets/smarter-compact-poster.webp';
 import compactPosterDark from '../assets/smarter-compact-poster-dark.webp';
-import compactVideo from '../assets/smarter-compact.mp4?url';
 import scratchVideoDark from '../assets/scratchpad-dark.mp4?url';
-import scratchPoster from '../assets/scratchpad-poster.webp';
 import scratchPosterDark from '../assets/scratchpad-poster-dark.webp';
-import scratchVideo from '../assets/scratchpad.mp4?url';
 import spChanges from '../assets/switchplinth-changes.webp';
 import spPipeline from '../assets/switchplinth-pipeline.webp';
 import spPhonePoster from '../assets/switchplinth-phone-poster.webp';
@@ -35,7 +27,7 @@ import spWorkflow from '../assets/switchplinth-workflow.mp4?url';
 import spVideo from '../assets/switchplinth.mp4?url';
 import temmoAllowed from '../assets/temmo-allowed.webp';
 import temmoAsk from '../assets/temmo-ask.webp';
-import temmoCard from '../assets/temmo-card.webp';
+import temmoHome from '../assets/temmo-home.webp';
 import temmoVideo from '../assets/temmo-demo.mp4?url';
 import temmoPoster from '../assets/temmo-poster.webp';
 import wteamVideo from '../assets/wteam-demo.mp4?url';
@@ -47,8 +39,6 @@ import statusline from '../data/statusline.json';
 export interface Visual {
   figure: ReactNode;
   caption?: ReactNode;
-  /** Uses the margin column too, for pictures with small text. */
-  wide?: boolean;
 }
 
 interface Picture {
@@ -100,26 +90,15 @@ const Responsive = ({ wide, phone }: { wide: ReactNode; phone: ReactNode }) => (
   </>
 );
 
-const Themed = ({ light, dark }: { light: ReactNode; dark: ReactNode }) => (
-  <>
-    <div className="on-light">{light}</div>
-    <div className="on-dark">{dark}</div>
-  </>
-);
+/** The project's own logo in one dark colour (see `.cookie`), for the orange band. */
+export const Cookie = ({ size, alt }: { size: number; alt: string }) => <img className="cookie" src={onceDark.src} width={size} height={size} alt={alt} />;
 
-export const Cookie = ({ size, alt }: { size: number; alt: string }) => (
-  <span className="cookie">
-    <img className="on-light" src={onceLight.src} width={size} height={size} alt={alt} />
-    <img className="on-dark" src={onceDark.src} width={size} height={size} alt={alt} />
-  </span>
-);
-
-export function StatusLines({ width, rows }: { width: 'wide' | 'narrow'; rows?: number }) {
+export function StatusLines({ width }: { width: 'wide' | 'narrow' }) {
   return (
     <div className={`sl sl-${width}`}>
-      {statusline[width].slice(0, rows).map((r) => (
+      {statusline[width].map((r) => (
         <div key={r.theme}>
-          {rows !== 1 && <div className="sl-name">{r.theme}</div>}
+          <div className="sl-name">{r.theme}</div>
           <div
             className="sl-bar"
             role="img"
@@ -151,10 +130,8 @@ const HAL_ALT =
   'Forecast cards from HAL for week 16 of 2026, including Chicago picked over Green Bay. A card has each team’s recent results and its chance of winning.';
 const BNB_ALT = 'Rental site for Heron Point Cottage, with drawings of a cottage by a lake.';
 
-const flow = <Themed light={<Img src={onceFlow} alt={FLOW_ALT} />} dark={<Img src={onceFlowDark} alt={FLOW_ALT} />} />;
-const memoryDiagram = (
-  <Themed light={<Img src={memoryWide} phone={memory} alt={MEMORY_ALT} />} dark={<Img src={memoryWideDark} phone={memoryDark} alt={MEMORY_ALT} />} />
-);
+const flow = <Img src={onceFlowDark} alt={FLOW_ALT} />;
+const memoryDiagram = <Img src={memoryWideDark} phone={memoryDark} alt={MEMORY_ALT} />;
 const halCards = <Img src={halGames} phone={halGame} alt={HAL_ALT} />;
 const wteamLoop = (
   <Responsive
@@ -176,76 +153,53 @@ const switchLoop = (
 );
 const compactLoop = (
   <Responsive
-    wide={
-      <Themed
-        light={<Loop src={compactVideo} poster={compactPoster} label={COMPACT_LABEL} />}
-        dark={<Loop src={compactVideoDark} poster={compactPosterDark} label={COMPACT_LABEL} />}
-      />
-    }
-    phone={<Themed light={<Img src={compactPhone} alt={COMPACT_ALT} />} dark={<Img src={compactPhoneDark} alt={COMPACT_ALT} />} />}
+    wide={<Loop src={compactVideoDark} poster={compactPosterDark} label={COMPACT_LABEL} />}
+    phone={<Img src={compactPhoneDark} alt={COMPACT_ALT} />}
   />
 );
+const TEMMO_LABEL =
+  'Demo of temmo on a phone, 30 seconds, no sound. Someone asks for a calculator app, answers the agent’s question, allows a commit and gets a picture of the result.';
 
-/** Pictures on the home page, sized to be read there. */
-export const previews: Partial<Record<string, Visual>> = {
-  temmo: { figure: <Img src={temmoCard} alt="A chat in temmo. The agent has written an export and asks to run npm test, with Allow and Deny buttons." /> },
-  oncebitten: { figure: flow },
-  'HAL-Predictor': { figure: halCards, wide: true },
-  wteam: { figure: wteamLoop, wide: true },
-  openmem: { figure: memoryDiagram, wide: true },
-  'smarter-compact': { figure: compactLoop, wide: true },
-  'powerline-claude': {
-    figure: (
-      <>
-        <StatusLines width="wide" />
-        <StatusLines width="narrow" />
-      </>
-    ),
-  },
-  'local-bnb': { figure: <Img src={bnbWide} phone={bnbPhoto} alt={BNB_ALT} /> },
-  switchplinth: { figure: switchLoop, wide: true },
+/** The home page shows a picture for the three to read first only. */
+export const previews: Partial<Record<string, ReactNode>> = {
+  temmo: <Img src={temmoHome} alt="A chat in temmo. The agent has written an export and asks to run npm test, with Allow and Deny buttons." />,
+  oncebitten: <Cookie size={230} alt="The oncebitten logo, a cookie with a bite out of it." />,
+  'HAL-Predictor': <Img src={halHome} alt="Forecast card from HAL for Chicago against Green Bay, with Chicago picked to win." />,
 };
 
 /** Pictures on project pages. Most come from the project's own repository. */
 export const visuals: Partial<Record<string, Visual>> = {
   temmo: {
     figure: (
-      <>
-        <div className="pair">
+      <div className="trio">
           <Img src={temmoAsk} alt="Phone view of temmo: the agent asks to run npm test, with Allow and Deny buttons." />
           <Img src={temmoAllowed} alt="The same chat a moment later: the request is marked answered." />
-        </div>
         <Video
           src={temmoVideo}
           poster={temmoPoster}
-          label="Demo of temmo on a phone, 30 seconds, no sound. Someone asks for a calculator app, answers the agent’s question, allows a commit and gets a picture of the result."
+          label={TEMMO_LABEL}
         />
-      </>
+      </div>
     ),
     caption: 'The two screenshots show an agent asking before it runs a command. The recording is the demo from the repo, where two agents build a small calculator.',
   },
   oncebitten: {
     figure: flow,
-    caption: 'What happens when a mistake shows up again. In the replay step, the draft rule gets tried on examples before anyone relies on it.',
+    caption: 'What happens when a mistake shows up again. The replay step tries the draft rule on some examples first, to see whether it works.',
   },
-  wteam: { figure: wteamLoop, wide: true },
+  wteam: { figure: wteamLoop },
   openmem: {
     figure: memoryDiagram,
-    wide: true,
   },
-  'HAL-Predictor': { figure: halCards, caption: 'From HAL’s picks for week 16 of the 2026 season.', wide: true },
+  'HAL-Predictor': { figure: halCards, caption: 'From HAL’s picks for week 16 of the 2026 season.' },
   'smarter-compact': {
     figure: (
       <>
         {compactLoop}
-        <Themed
-          light={<Video src={scratchVideo} poster={scratchPoster} label={SCRATCH_LABEL} />}
-          dark={<Video src={scratchVideoDark} poster={scratchPosterDark} label={SCRATCH_LABEL} />}
-        />
+        <Video src={scratchVideoDark} poster={scratchPosterDark} label={SCRATCH_LABEL} />
       </>
     ),
     caption: 'The first one shows old messages moving out of the prompt. The second shows the scratchpad, where the agent keeps notes that stay in the prompt after a trim.',
-    wide: true,
   },
   'local-bnb': {
     figure: (
@@ -283,8 +237,7 @@ export const visuals: Partial<Record<string, Visual>> = {
         </div>
       </>
     ),
-    caption: 'This is the sample food delivery project. After the recordings, there’s the list of what changes when you pick SQS instead of Kafka, and how your docs get turned into decisions.',
-    wide: true,
+    caption: 'This is the sample food delivery project. Below the recordings you can see what changes when you pick SQS instead of Kafka, and how it gets the decisions out of your docs.',
   },
   'powerline-claude': {
     figure: (
@@ -299,6 +252,5 @@ export const visuals: Partial<Record<string, Visual>> = {
       </>
     ),
     caption: 'Four of the themes, and how the bar gets shorter as the terminal gets narrower.',
-    wide: true,
   },
 };

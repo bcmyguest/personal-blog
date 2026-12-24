@@ -88,7 +88,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'openmem',
-    note: 'There are a lot of memory systems for agents and they all work a little differently. This lets you use Hindsight, mem0 or Cognee with whichever coding agent you like.',
+    note: 'There are a lot of memory systems for agents and they all work a little differently. This lets you use Hindsight, mem0 or Cognee with Claude Code, Codex, Cursor or OpenCode.',
     group: 'agents',
     stack: 'JavaScript, Python, Docker',
     started: 'October 2026',
@@ -205,7 +205,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'templates',
-    note: 'Starter repos with the CI, commit hooks and releases already set up.',
+    note: 'Starter repos with the CI and commit hooks already set up. All of them except the docs site come with a release workflow too.',
     group: 'setup',
     stack: 'GitHub Actions, pre-commit, Shell',
     started: 'November 2026',
@@ -268,7 +268,7 @@ export const projects: Project[] = [
     body: [
       'Design docs will usually tell you why a system uses Kafka, but they rarely tell you what would be different if it didn’t.',
       'This reads the decision records and design notes in your repo and builds a map of the parts and the decisions behind them, with a link back to the passage each one came from. You can pick a different option and see what changes on the map, and it won’t touch your docs.',
-      'It’s still a work in progress. The demo uses a mock extractor that was tuned for it, and the version that uses a local model has only been tested on small samples.',
+      'It’s still a work in progress. The demo doesn’t run a real model, just a stand-in tuned for the sample project. There’s a version that uses a local model, but it’s only been tested on small samples.',
     ],
   },
   {
