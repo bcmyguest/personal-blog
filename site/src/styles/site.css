@@ -283,14 +283,20 @@ figure video,
     margin-left: calc(-184px - 48px);
   }
 }
-.pre-temmo,
-.pre-oncebitten {
+.pre-temmo {
   max-width: 440px;
+}
+.pre-oncebitten {
+  max-width: 560px;
 }
 figure > * + * {
   margin-top: 16px;
 }
-.fig-switchplinth > img {
+figure > a,
+figure > picture {
+  display: block;
+}
+.fig-switchplinth > picture img {
   width: 480px;
 }
 
@@ -367,7 +373,7 @@ figure > * + * {
   grid-template-columns: repeat(2, minmax(0, 260px));
   gap: 16px;
 }
-.next {
+.prose > .next {
   margin-top: 40px;
 }
 
@@ -457,6 +463,20 @@ figure > * + * {
   }
   .project .prose {
     grid-row: auto;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 300px);
+  }
+  /* Ten boxes do not fit a phone, so this one scrolls sideways. */
+  .pan {
+    overflow-x: auto;
+  }
+  .pan img {
+    width: 960px;
+    max-width: none;
+  }
+  .posts .split + .split {
+    margin-top: 20px;
   }
   h1 {
     font-size: 28px;
