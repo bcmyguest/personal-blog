@@ -62,15 +62,14 @@ export const projects: Project[] = [
   },
   {
     slug: 'HAL-Predictor',
-    note: 'Predicts NFL games every week and learns from the results as they come in. I started it in 2017, and the best model so far has picked about 67% of winners using the betting spread.',
+    note: 'Predicts NFL games every week and learns from the results as they come in. I started it in 2017.',
     group: 'first',
     stack: 'Python, Streamlit, Docker',
     started: 'September 2017',
     body: [
       'HAL rates every team’s attack and defence, uses those ratings to predict the next week’s games, and then adjusts them once the scores are in.',
       'It’s easy to look smart about games that have already been played, so I test it by replaying past seasons in order, and it has to predict each game before it’s allowed to see the score.',
-      'The original HAL picked 63.8% of winners from 2018 to 2024. There have been several hundred newer models since then. The best one that uses the betting spread picked 66.9% over 2,198 games (2018 to 2025), and the best one that never looks at a betting line picked 64.6% over 2,992 games (2013 to 2023). The seasons are different, so you can’t compare the three directly, and when you keep the best of that many tries some of it is luck, so expect a bit less from them on a new season.',
-      'There’s a private site that shows each game’s win chance and projected score next to the betting line, and an email with the weekend’s picks goes out on Sunday morning.',
+      'There’s a private site that shows each game’s win chance and projected score, and an email with the weekend’s picks goes out on Sunday morning.',
     ],
   },
   {
@@ -269,7 +268,7 @@ export const projects: Project[] = [
     body: [
       'Design docs will usually tell you why a system uses Kafka, but they rarely tell you what would be different if it didn’t.',
       'This reads the decision records and design notes in your repo and builds a map of the parts and the decisions behind them, with a link back to the passage each one came from. You can pick a different option and see what changes on the map, and it won’t touch your docs.',
-      'It’s still a work in progress. The demo uses a mock extractor that was tuned for it, and the version that uses a local model has only been tested on small samples.',
+      'It’s still a work in progress. The demo doesn’t run a real model, just a stand-in tuned for the sample project. There’s a version that uses a local model, but it’s only been tested on small samples.',
     ],
   },
   {
