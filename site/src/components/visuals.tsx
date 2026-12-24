@@ -143,7 +143,11 @@ export const previews: Partial<Record<string, Visual>> = {
   temmo: { figure: <Img src={temmoCard} alt="A chat in temmo. The agent has written an export and asks to run npm test, with Allow and Deny buttons." /> },
   oncebitten: { figure: flow },
   'HAL-Predictor': { figure: halCards, caption: 'Made-up numbers.', wide: true },
-  wteam: { figure: <Img src={wteamTickets} phone={wteamTicketsPhone} alt="Terminal with wteam at the end of a run: four tickets, all marked done." />, wide: true },
+  wteam: {
+    figure: <Img src={wteamTickets} phone={wteamTicketsPhone} alt="Terminal with wteam at the end of a run: four tickets, all marked done." />,
+    caption: 'A scripted demo, so the token counts mean nothing.',
+    wide: true,
+  },
   openmem: { figure: memoryDiagram, wide: true },
   'smarter-compact': {
     figure: (
@@ -183,7 +187,7 @@ export const visuals: Partial<Record<string, Visual>> = {
         />
       </>
     ),
-    caption: 'Above, answering an agent with made-up work. Below, the demo from the repo, where two agents build a small calculator (30 seconds, no sound).',
+    caption: 'First, answering an agent with made-up work. Then the demo from the repo, where two agents build a small calculator (30 seconds, no sound).',
   },
   oncebitten: {
     figure: flow,
@@ -218,7 +222,7 @@ export const visuals: Partial<Record<string, Visual>> = {
         />
       </>
     ),
-    caption: 'Above, what stays in the prompt and what gets moved out. Below, the scratchpad: notes the agent keeps, which stay in the prompt after a trim.',
+    caption: 'First, what stays in the prompt and what gets moved out. Then the scratchpad: notes the agent keeps, which stay in the prompt after a trim.',
     wide: true,
   },
   'local-bnb': {
@@ -244,10 +248,12 @@ export const visuals: Partial<Record<string, Visual>> = {
           src={spChanges}
           alt="List of changes after switching from Kafka to SQS: parts and relationships added and removed, and one requirement that is no longer met."
         />
-        <FullSize
-          src={spPipeline}
-          alt="Diagram of the pipeline, from Markdown files through extraction and validation to decision records in YAML, then to the map, search and tools."
-        />
+        <div className="pan">
+          <FullSize
+            src={spPipeline}
+            alt="Diagram of the pipeline, from Markdown files through extraction and validation to decision records in YAML, then to the map, search and tools."
+          />
+        </div>
       </>
     ),
     caption: 'The sample food delivery project with SQS picked instead of Kafka, the list of what that changes, and how the docs get turned into decisions.',
