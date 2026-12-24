@@ -322,7 +322,8 @@ h1 {
   text-wrap: balance;
 }
 .screens + .credit,
-.teaser-HAL-Predictor .credit {
+.teaser-HAL-Predictor .credit,
+.teaser-switchplinth .credit {
   padding: 0;
   text-align: center;
 }
@@ -340,11 +341,8 @@ h1 {
   display: grid;
   gap: 24px;
 }
-.teaser .stack img {
-  max-width: 540px;
-}
-.teaser .stack {
-  gap: 12px;
+.teaser-switchplinth img {
+  max-width: 500px;
 }
 .screens {
   display: grid;
@@ -368,11 +366,15 @@ h1 {
 }
 .fig-switchplinth,
 .fig.teaser-switchplinth {
+  --c-muted: #4d5661;
   background: #fff;
 }
 .fig.fig-openlayers-poc,
 .fig.teaser-openlayers-poc {
   --pad: 0px;
+}
+.entry .teaser-openlayers-poc {
+  align-content: start;
 }
 .teaser-openlayers-poc img {
   aspect-ratio: 4 / 3;

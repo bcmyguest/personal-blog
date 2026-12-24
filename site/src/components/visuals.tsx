@@ -11,10 +11,8 @@ import mapCard from '../assets/map-card.webp';
 import mapDetail from '../assets/map-detail.webp';
 import onceDark from '../assets/oncebitten-dark.svg';
 import onceLight from '../assets/oncebitten.svg';
-import spChanged from '../assets/switchplinth-changed.webp';
 import spChanges from '../assets/switchplinth-changes.webp';
 import spDecision from '../assets/switchplinth-decision.webp';
-import spPick from '../assets/switchplinth-pick.webp';
 import temmoAllowed from '../assets/temmo-allowed.webp';
 import temmoAsk from '../assets/temmo-ask.webp';
 import temmoCard from '../assets/temmo-card.webp';
@@ -113,11 +111,11 @@ export const visuals: Record<string, Visual> = {
     ),
   },
   'HAL-Predictor': {
-    figure: <WideImg src={halGames} near={halGame} alt="Forecast cards for two games. Green Bay Packers 64%, Chicago Bears 36%. Kansas City Chiefs 71%, Denver Broncos 29%. Each card shows the projected score and the betting line." />,
-    caption: 'Two game cards from the site, filled with made-up numbers. These are not real forecasts.',
+    figure: <WideImg src={halGames} near={halGame} alt="Made-up forecast cards. Green Bay Packers 64%, Chicago Bears 36%. Kansas City Chiefs 71%, Denver Broncos 29%. Each card shows the projected score and the betting line." />,
+    caption: 'From the site, filled with made-up numbers. These are not real forecasts.',
     teaser: (
       <>
-        <LazyImg src={halGame} alt="Forecast card for one game: Green Bay Packers 64%, marked as the pick, Chicago Bears 36%, with the projected score below" />
+        <LazyImg src={halGame} alt="Made-up forecast card for one game: Green Bay Packers 64%, marked as the pick, Chicago Bears 36%, with the projected score below" />
         <p className="credit">Made-up numbers, not a real forecast</p>
       </>
     ),
@@ -133,7 +131,7 @@ export const visuals: Record<string, Visual> = {
     teaser: (
       <>
         <LazyImg src={mapCard} alt="Map around Houston with blue squares for observed areas and coloured dots for sites" />
-        <p className="credit">Map data © OpenStreetMap contributors</p>
+        <p className="credit">Made-up sites and areas. Map data © OpenStreetMap contributors</p>
       </>
     ),
   },
@@ -146,10 +144,10 @@ export const visuals: Record<string, Visual> = {
     ),
     caption: 'Two parts of one screen, running on the repo’s sample food-delivery project. Above: Amazon SQS picked instead of Apache Kafka. Below: what that choice would change.',
     teaser: (
-      <div className="stack">
-        <LazyImg src={spPick} alt="One decision with two options: Apache Kafka, not selected, and Amazon SQS, selected" />
-        <LazyImg src={spChanged} alt="Changes when you switch from Apache Kafka to Amazon SQS: one event stream added, one removed" />
-      </div>
+      <>
+        <LazyImg src={spDecision} alt="One decision with its two options side by side: Apache Kafka, not selected, and Amazon SQS, selected, each with its reasons" />
+        <p className="credit">Sample food-delivery project</p>
+      </>
     ),
   },
   'powerline-claude': {
