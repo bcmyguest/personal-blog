@@ -69,7 +69,7 @@ export const projects: Project[] = [
     body: [
       'HAL rates every team’s attack and defence, uses those ratings to predict the next week’s games, and then adjusts them once the scores are in.',
       'It’s easy to look smart about games that have already been played, so I test it by replaying past seasons in order, and it has to predict each game before it’s allowed to see the score.',
-      'The original HAL picked 63.8% of winners from 2018 to 2024. There have been several hundred newer models since then. The best one that uses the betting spread picked 66.9% over 2,198 games (2018 to 2025), and the best one that never looks at a betting line picked 64.6% over 2,992 games (2013 to 2023). When you keep the best of that many tries some of it is luck, so expect a bit less from them on a new season.',
+      'The original HAL picked 63.8% of winners from 2018 to 2024. There have been several hundred newer models since then. The best one that uses the betting spread picked 66.9% over 2,198 games (2018 to 2025), and the best one that never looks at a betting line picked 64.6% over 2,992 games (2013 to 2023). The seasons are different, so you can’t compare the three directly, and when you keep the best of that many tries some of it is luck, so expect a bit less from them on a new season.',
       'There’s a private site that shows each game’s win chance and projected score next to the betting line, and an email with the weekend’s picks goes out on Sunday morning.',
     ],
   },
@@ -174,7 +174,7 @@ export const projects: Project[] = [
     started: 'July 2026',
     repo: gh('powerline-claude'),
     body: [
-      'You choose what goes in the bar and in what order, then pick one of the themes or write your own in YAML. If your terminal is narrow, it shortens the path and drops the parts that don’t fit.',
+      'It’s a status line for Claude Code that shows things like the model, tokens, cost and time. You choose what goes in the bar and in what order, then pick one of the themes or write your own in YAML. If your terminal is narrow, it shortens the path and drops the parts that don’t fit.',
       'It’s a single Rust binary for Linux and macOS, inspired by starship-claude and powerline-go.',
     ],
   },
@@ -242,7 +242,7 @@ export const projects: Project[] = [
     started: 'June 2026',
     repo: gh('assisted-by'),
     body: [
-      'The Linux kernel has a rule for this. You name the tool in an Assisted-by line, and only a person can add Signed-off-by, because only a person can vouch for where the code came from.',
+      'The Linux kernel has a rule for commits that an AI helped with. You name the tool in an Assisted-by line, and only a person can add Signed-off-by, because only a person can vouch for where the code came from.',
       'This brings the same rule to your own repos. A skill teaches the agent the format, and if it still gets it wrong, a hook stops the commit and tells it how to fix the message. The hook only works in Claude Code, so other agents just get the skill.',
     ],
   },
@@ -298,7 +298,7 @@ export const projects: Project[] = [
     stack: 'Python, scikit-learn, Plotly',
     started: 'December 2026',
     body: [
-      'It works a lot like HAL-Predictor. Events are replayed in date order, and each model has to make its forecast before it gets to see what happened. Two simple baselines run next to the models, so the report shows whether a model is actually better than a basic guess.',
+      'This tests forecasts of what a disaster response will need, like staff and funding. It works a lot like HAL-Predictor. Events are replayed in date order, and each model has to make its forecast before it gets to see what happened. Two simple baselines run next to the models, so the report shows whether a model is actually better than a basic guess.',
       'All of the data is made up for now, so the results don’t tell you anything about real disasters yet.',
     ],
   },

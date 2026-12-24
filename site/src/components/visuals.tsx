@@ -141,13 +141,14 @@ const MEMORY_ALT =
   'Diagram. Repos, notes, papers and feeds go through the openmem indexer into one memory provider (Hindsight, mem0 or Cognee). Claude Code, Codex, Cursor and OpenCode reach it through openmem’s MCP tools.';
 const FLOW_ALT =
   'Flowchart. A repeated mistake is triaged. If it can be a rule, a draft is written as proposed and replayed, and ends up proven or unproven. If not, it is queued as a finding.';
+const COMPACT_ALT = 'Diagram: old messages move from the model’s context to a saved transcript.';
 const COMPACT_LABEL =
   'Animated diagram, 14 seconds, no sound. The context fills up, the oldest messages move to a saved transcript, and a short pointer stays in their place.';
 
 const SCRATCH_LABEL =
   'Animated diagram, no sound. The agent writes its goal, status and decisions to a scratchpad, and the scratchpad goes back into the prompt after a trim.';
 const HAL_ALT =
-  'Three forecast cards from HAL for week 16 of 2026. It picks Houston over Philadelphia at 66%, Chicago over Green Bay at 66% and Buffalo over Denver at 65%. Each card has recent results, a projected score and the betting line.';
+  'Forecast cards from HAL for week 16 of 2026, including Chicago at 66% to beat Green Bay. A card has recent results, a projected score and the betting line.';
 const BNB_ALT = 'Rental site for Heron Point Cottage, with drawings of a cottage by a lake.';
 
 const flow = <Themed light={<Img src={onceFlow} alt={FLOW_ALT} />} dark={<Img src={onceFlowDark} alt={FLOW_ALT} />} />;
@@ -174,9 +175,14 @@ const switchLoop = (
   <Responsive wide={<Loop src={spVideo} poster={spPoster} label={SP_LABEL} />} phone={<Loop src={spPhone} poster={spPhonePoster} label={SP_LABEL} />} />
 );
 const compactLoop = (
-  <Themed
-    light={<Loop src={compactVideo} poster={compactPoster} label={COMPACT_LABEL} />}
-    dark={<Loop src={compactVideoDark} poster={compactPosterDark} label={COMPACT_LABEL} />}
+  <Responsive
+    wide={
+      <Themed
+        light={<Loop src={compactVideo} poster={compactPoster} label={COMPACT_LABEL} />}
+        dark={<Loop src={compactVideoDark} poster={compactPosterDark} label={COMPACT_LABEL} />}
+      />
+    }
+    phone={<Themed light={<Img src={compactPhone} alt={COMPACT_ALT} />} dark={<Img src={compactPhoneDark} alt={COMPACT_ALT} />} />}
   />
 );
 
@@ -187,20 +193,7 @@ export const previews: Partial<Record<string, Visual>> = {
   'HAL-Predictor': { figure: halCards, wide: true },
   wteam: { figure: wteamLoop, wide: true },
   openmem: { figure: memoryDiagram, wide: true },
-  'smarter-compact': {
-    figure: (
-      <Responsive
-        wide={compactLoop}
-        phone={
-          <Themed
-            light={<Img src={compactPhone} alt="Diagram: old messages move from the model’s context to a saved transcript." />}
-            dark={<Img src={compactPhoneDark} alt="Diagram: old messages move from the model’s context to a saved transcript." />}
-          />
-        }
-      />
-    ),
-    wide: true,
-  },
+  'smarter-compact': { figure: compactLoop, wide: true },
   'powerline-claude': {
     figure: (
       <>
@@ -240,7 +233,7 @@ export const visuals: Partial<Record<string, Visual>> = {
     figure: memoryDiagram,
     wide: true,
   },
-  'HAL-Predictor': { figure: halCards, caption: 'Three of HAL’s picks for week 16 of the 2026 season.', wide: true },
+  'HAL-Predictor': { figure: halCards, caption: 'From HAL’s picks for week 16 of the 2026 season.', wide: true },
   'smarter-compact': {
     figure: (
       <>
