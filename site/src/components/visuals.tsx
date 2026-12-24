@@ -4,6 +4,7 @@ import bnbCalendar from '../assets/bnb-calendar.webp';
 import bnbPhoto from '../assets/bnb-photo.webp';
 import bnbWide from '../assets/bnb-wide.webp';
 import halGame from '../assets/hal-game.webp';
+import halHome from '../assets/hal-home.webp';
 import halGames from '../assets/hal-games.webp';
 import onceDark from '../assets/oncebitten-dark.svg';
 import onceFlowDark from '../assets/oncebitten-flow-dark.svg';
@@ -26,7 +27,7 @@ import spWorkflow from '../assets/switchplinth-workflow.mp4?url';
 import spVideo from '../assets/switchplinth.mp4?url';
 import temmoAllowed from '../assets/temmo-allowed.webp';
 import temmoAsk from '../assets/temmo-ask.webp';
-import temmoCard from '../assets/temmo-card.webp';
+import temmoHome from '../assets/temmo-home.webp';
 import temmoVideo from '../assets/temmo-demo.mp4?url';
 import temmoPoster from '../assets/temmo-poster.webp';
 import wteamVideo from '../assets/wteam-demo.mp4?url';
@@ -38,8 +39,6 @@ import statusline from '../data/statusline.json';
 export interface Visual {
   figure: ReactNode;
   caption?: ReactNode;
-  /** Takes the full width of the page, for pictures with small text. */
-  wide?: boolean;
 }
 
 interface Picture {
@@ -91,15 +90,15 @@ const Responsive = ({ wide, phone }: { wide: ReactNode; phone: ReactNode }) => (
   </>
 );
 
-/** Always on green, so it only needs the version made for dark backgrounds. */
+/** The project's own logo in one dark colour (see `.cookie`), for the orange band. */
 export const Cookie = ({ size, alt }: { size: number; alt: string }) => <img className="cookie" src={onceDark.src} width={size} height={size} alt={alt} />;
 
-export function StatusLines({ width, rows }: { width: 'wide' | 'narrow'; rows?: number }) {
+export function StatusLines({ width }: { width: 'wide' | 'narrow' }) {
   return (
     <div className={`sl sl-${width}`}>
-      {statusline[width].slice(0, rows).map((r) => (
+      {statusline[width].map((r) => (
         <div key={r.theme}>
-          {rows !== 1 && <div className="sl-name">{r.theme}</div>}
+          <div className="sl-name">{r.theme}</div>
           <div
             className="sl-bar"
             role="img"
@@ -158,37 +157,14 @@ const compactLoop = (
     phone={<Img src={compactPhoneDark} alt={COMPACT_ALT} />}
   />
 );
-const statusLines = (
-  <>
-    <StatusLines width="wide" />
-    <StatusLines width="narrow" />
-  </>
-);
 const TEMMO_LABEL =
   'Demo of temmo on a phone, 30 seconds, no sound. Someone asks for a calculator app, answers the agent’s question, allows a commit and gets a picture of the result.';
-const temmoPhones = (
-  <Responsive
-    wide={
-      <div className="pair">
-        <Img src={temmoAsk} alt="Phone view of temmo: the agent asks to run npm test, with Allow and Deny buttons." />
-        <Loop src={temmoVideo} poster={temmoPoster} label={TEMMO_LABEL} />
-      </div>
-    }
-    phone={<Img src={temmoCard} alt="A chat in temmo. The agent has written an export and asks to run npm test, with Allow and Deny buttons." />}
-  />
-);
 
-/** Pictures on the home page, sized to be read there. */
-export const previews: Partial<Record<string, Visual>> = {
-  temmo: { figure: temmoPhones },
-  oncebitten: { figure: <Cookie size={320} alt="The oncebitten logo, a cookie with a bite out of it." /> },
-  'HAL-Predictor': { figure: halCards, wide: true },
-  wteam: { figure: wteamLoop, wide: true },
-  openmem: { figure: memoryDiagram, wide: true },
-  'smarter-compact': { figure: compactLoop },
-  'powerline-claude': { figure: statusLines },
-  'local-bnb': { figure: <Img src={bnbWide} phone={bnbPhoto} alt={BNB_ALT} /> },
-  switchplinth: { figure: switchLoop, wide: true },
+/** The home page shows a picture for the three to read first only. */
+export const previews: Partial<Record<string, ReactNode>> = {
+  temmo: <Img src={temmoHome} alt="A chat in temmo. The agent has written an export and asks to run npm test, with Allow and Deny buttons." />,
+  oncebitten: <Cookie size={230} alt="The oncebitten logo, a cookie with a bite out of it." />,
+  'HAL-Predictor': <Img src={halHome} alt="Forecast card from HAL for Chicago against Green Bay, with Chicago picked to win." />,
 };
 
 /** Pictures on project pages. Most come from the project's own repository. */

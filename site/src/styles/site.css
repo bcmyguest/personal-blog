@@ -16,7 +16,7 @@ body {
   margin: 0;
   background: var(--c-canvas);
   color: var(--c-ink);
-  font: 20px/1.55 'Literata Variable', Georgia, serif;
+  font: 18px/1.45 'Familjen Grotesk Variable', system-ui, sans-serif;
 }
 h1,
 h2,
@@ -33,9 +33,8 @@ ul {
 h1,
 h2,
 h3 {
-  font-family: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
-  font-weight: 750;
-  line-height: 1.05;
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -59,8 +58,8 @@ button:hover {
 }
 a:active,
 button:active {
-  background: var(--c-mark);
-  color: var(--c-on-mark);
+  background: var(--c-ink);
+  color: var(--c-canvas);
 }
 :focus-visible {
   outline: 3px solid currentColor;
@@ -77,8 +76,8 @@ button:active {
   position: absolute;
   left: -999px;
   padding: 12px 16px;
-  background: var(--c-mark);
-  color: var(--c-on-mark);
+  background: var(--c-ink);
+  color: var(--c-canvas);
 }
 .skip:focus {
   left: 8px;
@@ -89,46 +88,52 @@ figcaption,
 .foot,
 .posts time {
   color: var(--c-muted);
-  font-size: 17px;
 }
 
-/* Every page: a green band with the title, then a narrow and a wide column. */
+/* One flat colour for each of the three to read first, and one neutral for the rest. */
+:root {
+  --tone: var(--c-neutral);
+  --on-tone: var(--c-ink);
+}
+.tone-temmo {
+  --tone: var(--c-temmo);
+  --on-tone: var(--c-on-colour);
+}
+.tone-oncebitten {
+  --tone: var(--c-oncebitten);
+  --on-tone: var(--c-on-colour);
+}
+.tone-HAL-Predictor {
+  --tone: var(--c-hal);
+  --on-tone: var(--c-on-hal);
+}
+
 .wrap {
-  width: min(1200px, 100% - 80px);
+  width: min(1056px, 100% - 64px);
   margin-inline: auto;
 }
 .band {
-  background: var(--c-band);
-  color: var(--c-on-band);
+  background: var(--tone);
+  color: var(--on-tone);
 }
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 72px;
-}
-.topbar nav {
-  display: flex;
-  gap: 28px;
-}
-.topbar,
+nav,
 .contact,
-.loop button {
-  font-size: 18px;
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
 }
-.topbar a,
-.topbar button,
+nav a,
+nav button,
 .contact a,
-.next a,
 .parts a,
 .foot a,
-.posts a,
-.item h3 a {
+.posts a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
-.topbar button,
+nav button,
 .loop button {
   min-height: 44px;
   padding: 0;
@@ -140,77 +145,92 @@ figcaption,
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
-.topbar button[hidden],
+nav button[hidden],
 .loop button[hidden] {
   display: none;
 }
-.topbar button:hover,
+nav button:hover,
 .loop button:hover {
   text-decoration-thickness: 3px;
 }
-.contact,
-.parts {
+.topbar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+.next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.topbar > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration-line: none;
+}
+.topbar > a:hover {
+  text-decoration-line: underline;
 }
 .intro {
-  padding-block: 40px 56px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 32px;
+  padding-block: 40px 36px;
 }
 .intro h1 {
-  color: var(--c-mark);
-  font-size: clamp(56px, calc((100vw - 80px) / 6.25), 192px);
-  line-height: 0.9;
-  letter-spacing: -0.035em;
+  font-size: 34px;
+}
+.intro nav {
+  grid-area: 1 / 2;
 }
 .intro p {
-  max-width: 36em;
-  margin-block: 32px 12px;
-  font-size: 26px;
-  line-height: 1.45;
+  grid-column: 1 / -1;
+  font-size: 20px;
 }
 .title {
-  padding-block: 32px 40px;
+  padding-block: 56px 48px;
 }
 .title h1 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 20px;
-  font-size: clamp(40px, 6.4vw, 80px);
+  font-size: clamp(42px, 6.4vw, 76px);
+  letter-spacing: -0.035em;
+  line-height: 1;
   overflow-wrap: anywhere;
 }
 .title p,
 .title .contact {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 .private {
-  font: 400 18px/1.5 'Literata Variable', Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
   letter-spacing: 0;
 }
-.item .private {
-  color: var(--c-muted);
-}
 
-/* A plate frames every picture the same way, whatever the project looks like. */
+/* Pictures on a project page sit on the project's colour. */
 .plate {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-content: center;
   padding: 32px;
-  border-radius: 10px;
-  background: var(--c-band);
-  color: var(--c-on-band);
+  background: var(--tone);
+  color: var(--on-tone);
 }
-.plate img:not(.cookie),
+.plate img,
 .plate video {
   width: 100%;
   border-radius: 6px;
 }
-.plate .cookie {
-  width: min(320px, 70%);
-  margin: 24px auto;
+.cookie {
+  filter: brightness(0) invert(14%) sepia(30%) saturate(900%) hue-rotate(350deg);
 }
 .loop button {
   margin: 8px 0 -20px;
@@ -224,102 +244,72 @@ figcaption,
   gap: 24px;
 }
 
-/* The two phones differ in shape, so these widths give them one height. */
-.on-wide > .pair {
-  grid-template-columns: 1.2fr 1fr;
-}
 .plate > .pair {
   grid-template-columns: repeat(2, minmax(0, 300px));
   justify-content: center;
 }
 
 /* Home */
-.group {
-  margin-top: 112px;
+.band h3 {
+  margin-bottom: 14px;
+  font-size: clamp(56px, 6vw, 72px);
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
-.group-first {
-  margin-top: 72px;
-}
-.group h2 {
-  padding-bottom: 20px;
-  font-size: 44px;
-}
-.item {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  grid-template-rows: auto 1fr;
-  column-gap: 48px;
-  padding-block: 18px;
-  border-top: 1px solid var(--c-line);
-}
-.item h3 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  align-self: start;
-  gap: 0 14px;
-  font-size: 26px;
-}
-.item h3 a {
+.band h3 a {
   text-decoration-line: none;
 }
-.item h3 a:hover {
+.band h3 a:hover {
   text-decoration-line: underline;
 }
-.item .note {
-  max-width: 38em;
-  padding-top: 7px;
+.bands .private {
+  margin-left: 14px;
 }
-.shown {
-  padding-block: 28px 44px;
+.bands .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: center;
+  gap: 56px;
+  min-height: 348px;
 }
-.shown h3 {
-  font-size: 34px;
+.bands p {
+  max-width: 27em;
+  font-size: 21px;
 }
-.shown:not(.full) > * {
-  grid-column: 1;
-}
-.shown:not(.full) > .plate {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-.full > .plate {
-  grid-column: 1 / -1;
-  margin-top: 28px;
-}
-
-/* The three to read first get the most room, each laid out for its picture. */
-.group-first .item {
-  padding-block: 32px 72px;
-}
-.group-first h3 {
-  font-size: clamp(40px, 5vw, 64px);
-}
-.group-first .note {
-  font-size: 24px;
-  line-height: 1.5;
-}
-.group-first .shown:not(.full) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.group-first .shown:not(.full) h3 {
+.bands picture {
   align-self: end;
+  margin-top: 36px;
 }
-.group-first .item-temmo.shown {
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  grid-template-rows: 1fr 1.2fr;
+.bands picture img {
+  width: 100%;
+  border-radius: 12px 12px 0 0;
 }
-.group-first .item-oncebitten {
-  grid-template-rows: 1fr 1.2fr;
+.bands .cookie {
+  justify-self: center;
 }
-.group-first .item-oncebitten > * {
-  grid-column: 2;
+.group {
+  margin-top: 56px;
 }
-.group-first .item-oncebitten > .plate {
-  grid-column: 1;
+.group h2 {
+  margin-bottom: 18px;
+  font-size: 30px;
 }
-.group-first .full {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+.group > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 36px;
+}
+.group .parts a {
+  min-height: 32px;
+}
+.group h3 {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+.group .private {
+  margin-left: 8px;
+  color: var(--c-muted);
 }
 
 /* Project pages and posts */
@@ -327,10 +317,12 @@ figcaption,
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   column-gap: 48px;
-  padding-top: 48px;
+  padding-top: 40px;
 }
 .prose {
   max-width: 36em;
+  font-size: 20px;
+  line-height: 1.5;
 }
 .prose > * + * {
   margin-top: 18px;
@@ -365,6 +357,8 @@ figcaption,
 .fig-oncebitten img {
   max-width: 620px;
   margin-inline: auto;
+  padding: 20px;
+  background: #1f1813;
 }
 .fig-switchplinth .plate > picture img {
   max-width: 640px;
@@ -447,7 +441,6 @@ figcaption,
 }
 .sl-name {
   margin-bottom: 6px;
-  font-size: 17px;
 }
 .sl-bar {
   display: flex;
@@ -458,34 +451,32 @@ figcaption,
   font: 14px/1.5 'Statusline', ui-monospace, monospace;
   white-space: pre;
 }
-/* The long status line no longer fits the plate. */
-@media (max-width: 1100px) {
-  .item .sl-wide {
-    display: none;
-  }
-  .item .sl-narrow {
-    display: grid;
-  }
-}
-
-/* Below this a picture beside its text gets too small to read. */
 @media (max-width: 900px) {
-  .item,
-  .group-first .item.shown,
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 32px 20px;
+  }
+  .intro nav {
+    grid-area: auto;
+    margin-top: 6px;
+  }
+  .bands .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: 32px;
+  }
+  .band h3 {
+    font-size: 48px;
+  }
+  .bands .cookie {
+    width: 180px;
+    height: auto;
+  }
+  .group > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .page,
   .posts li {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-  }
-  .item.shown > *,
-  .group-first .item.shown > *,
-  .item.shown:not(.full) > .plate,
-  .group-first .item.shown > .plate {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  .item.shown > .plate {
-    margin-top: 20px;
   }
   .page figcaption,
   .next {
@@ -501,87 +492,83 @@ figcaption,
 }
 
 @media (max-width: 760px) {
-  body {
-    font-size: 18px;
-  }
   .wrap {
     width: calc(100% - 40px);
   }
   .topbar {
     min-height: 60px;
   }
-  .topbar,
-  .contact,
-  .private,
-  .meta,
-  figcaption,
-  .foot,
-  .posts time {
-    font-size: 17px;
-  }
   .intro {
-    padding-block: 20px 32px;
-  }
-  .intro h1 {
-    font-size: clamp(56px, 20.5vw, 128px);
-  }
-  .intro p {
-    margin-block: 20px 8px;
-    font-size: 21px;
+    padding-block: 24px 14px;
   }
   .title {
-    padding-block: 16px 24px;
+    padding-block: 28px 24px;
+  }
+  .bands .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    min-height: 0;
+    padding-top: 24px;
+  }
+  .band h3 {
+    margin-bottom: 6px;
+    font-size: 44px;
+  }
+  .bands p {
+    font-size: 19px;
+  }
+  .bands picture {
+    margin-top: 0;
+  }
+  .bands .tone-oncebitten .wrap {
+    grid-template-columns: minmax(0, 1fr) 84px;
+    padding-bottom: 28px;
+  }
+  .bands .cookie {
+    width: 84px;
   }
   .group {
-    margin-top: 64px;
-  }
-  .group-first {
-    margin-top: 40px;
+    margin-top: 36px;
   }
   .group h2 {
-    padding-bottom: 14px;
-    font-size: 34px;
+    margin-bottom: 8px;
+    font-size: 27px;
   }
-  .item {
-    padding-block: 12px 18px;
+  .group > ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
-  .shown {
-    padding-bottom: 32px;
+  .group .parts a {
+    min-height: 44px;
   }
-  .shown h3 {
-    font-size: 28px;
+  .group h3 {
+    margin-bottom: -6px;
   }
-  .group-first .item {
-    padding-block: 18px 40px;
+  .group h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
-  .group-first h3 {
-    font-size: 40px;
+  .prose {
+    font-size: 19px;
   }
-  .group-first .note {
-    font-size: 20px;
+  .post h2 {
+    font-size: 27px;
+  }
+  .page {
+    padding-top: 28px;
+  }
+  .page figure {
+    margin-top: 32px;
   }
   /* The plate reaches the edges of a phone, so the picture stays large. */
   .plate {
     gap: 16px;
     margin-inline: -20px;
     padding: 20px;
-    border-radius: 0;
-  }
-  .plate .cookie {
-    width: 200px;
-  }
-  .page {
-    padding-top: 28px;
-  }
-  .post h2 {
-    font-size: 27px;
-  }
-  .page figure {
-    margin-top: 32px;
   }
   .plate > .pair {
     grid-template-columns: minmax(0, 300px);
-    justify-content: center;
   }
   .on-wide,
   .page .sl-wide {
@@ -595,11 +582,11 @@ figcaption,
   .pan {
     overflow-x: auto;
   }
-  .plate .pan img:not(.cookie) {
+  .plate .pan img {
     width: 960px;
     max-width: none;
   }
   .foot {
-    margin-top: 48px;
+    margin-top: 40px;
   }
 }

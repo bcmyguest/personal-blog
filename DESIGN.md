@@ -1,30 +1,37 @@
 # Design
 
-Design read: one person's project page, for people who might use the tools. It
-shows the projects working, big enough to read, in one frame.
+Design read: one person's project page, for people who might use the tools. A
+short start, the three projects to read first in full colour, then everything
+else as a list.
 
-Dials: ENERGY 2 / RHYTHM 3 / MOTION 2.
+Dials: ENERGY 2 / RHYTHM 3 / MOTION 1.
 
 ## Look
 
 | Decision | Reason |
 |---|---|
-| Dark green and marigold | The gold comes from the oncebitten cookie. The green sets it off and sits well behind both dark and light screenshots. |
-| A green band with the title at the top of every page | It ties the home page, projects and posts together. |
-| The name across the full width of the home page, in marigold | It is the one focal point, and it says whose page it is. Marigold appears again only on the cookie and a pressed link. |
-| Every picture sits on a green plate: same colour, same corner, same margin | The projects all look different. The plate makes them one set. |
-| temmo, oncebitten and HAL-Predictor each get a layout of their own | They are the three to read first, and a phone, a logo and a row of cards need different shapes. |
-| Other projects with a picture: words in a narrow left column, picture in a wide right one | The names line up down the left edge, so the page can be scanned. |
-| Projects without a picture: name on the left, note on the right, a line between | It is a list, on the same two columns. |
-| A picture with small text takes the full width (`wide`) | openmem's diagram, HAL's cards and the wteam and switchplinth recordings need it to be readable. |
-| Diagrams use their dark version in both themes | The plate is always green, so the picture on it does not change. |
-| Bricolage Grotesque for headings | Its uneven, slightly wonky shapes have character at large sizes. |
-| Literata for text | It is made for reading, and the notes and posts are sentences. |
-| No icons, shadows, pills or gradients | The pictures do that work. |
-| On a phone the plate reaches both edges | The picture stays as large as the screen allows. |
+| Small header: name, one line, links | The projects are the page. Nothing in it sells. |
+| Full-width flat bands: lavender for temmo, orange for oncebitten, dark green for HAL-Predictor | Lavender is temmo's button colour, orange is oncebitten's cookie, and green matches HAL's cards. The colour says which project you are on. |
+| The same colour heads the project's own page and sits behind its pictures | It ties the home page and the project page together. |
+| Every other project, the blog and the 404 page use one neutral | Three colours are enough to tell apart. |
+| Other projects are a compact list by section, three across, then two, then one | They can be scanned in one screen or two. |
+| Only the three bands have a picture on the home page | The other pictures and all videos are on the project pages, where there is room. |
+| Pictures are cropped between two elements, never through a line of text | A cut line looks like a mistake. |
+| The cookie is one dark brown on orange (a CSS filter on the project's own file) | The logo's gold would vanish on the orange. |
+| Familjen Grotesk for everything | One plain family with a few odd letter shapes. Size and weight do the rest. |
+| No cards, shadows, gradients, pills or icons | Colour and type carry the page. |
+| Dark theme keeps the three colours, slightly deeper | They are the identity, and the text on them stays dark (light on HAL's green). |
+| Diagrams use their dark version in both themes | One file each, and they read well on every band colour. |
+| On a phone, pictures on project pages sit on a band that reaches both edges | The picture stays as large as the screen allows. |
 | Pictures come from the project's own repository where it has one that shows it working | The project already chose how to show itself. Promotion cards and text too small to read stay out. |
-| A project's own GIF plays while it is on screen, with a Pause button | The movement is the demo. It stops off screen, on pause, and never starts under reduced motion. Its poster is a full frame, so it also works as a still. |
-| Longer videos on project pages wait for the reader to press play | They need attention from the start. |
+| On project pages a project's own GIF plays while it is on screen, with a Pause button | The movement is the demo. It stops off screen, on pause, and never starts under reduced motion. Its poster is a full frame, so it also works as a still. |
+| Longer videos wait for the reader to press play | They need attention from the start. |
+
+Structure borrowed from sites the owner likes (no artwork, text or code):
+antfu.me/projects (many projects in small named groups, tight grid, one short
+line each), tonsky.me and jvns.ca (flat confident colour, plain dense list),
+rauno.me (very large plain type with room around it), leerob.com, mitchellh.com
+and jarredsumner.com (a short first-person start).
 
 Light and dark follow the system, with a button to change it. Text meets WCAG AA
 (checked by the build), and links and buttons that stand alone are 44 px high.

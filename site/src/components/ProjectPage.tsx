@@ -7,7 +7,7 @@ export function ProjectPage({ project }: { project: Project }) {
   const v = visuals[project.slug];
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return (
-    <main id="main">
+    <main id="main" className={`tone-${project.slug}`}>
       <header className="band">
         <div className="wrap title">
           <h1>
