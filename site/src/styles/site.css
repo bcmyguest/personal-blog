@@ -124,7 +124,6 @@ nav,
   gap: 0 20px;
 }
 nav a,
-nav button,
 .contact a,
 .parts a,
 .foot a,
@@ -133,7 +132,6 @@ nav button,
   align-items: center;
   min-height: 44px;
 }
-nav button,
 .loop button {
   min-height: 44px;
   padding: 0;
@@ -145,13 +143,16 @@ nav button,
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
-nav button[hidden],
 .loop button[hidden] {
   display: none;
 }
-nav button:hover,
 .loop button:hover {
   text-decoration-thickness: 3px;
+}
+.logo {
+  flex: none;
+  margin-right: 7px;
+  fill: currentColor;
 }
 .topbar {
   display: flex;
@@ -496,7 +497,12 @@ nav button:hover,
   .wrap {
     width: calc(100% - 40px);
   }
-  .topbar {
+  .logo {
+  flex: none;
+  margin-right: 7px;
+  fill: currentColor;
+}
+.topbar {
     min-height: 60px;
   }
   .intro {

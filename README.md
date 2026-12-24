@@ -13,7 +13,7 @@ static HTML. Started from
   projects.
 - `site/src/content/blog/`: the blog posts.
 - `DESIGN.md`: how the site should look and sound.
-- `site/src/theme.yml`: light and dark colours.
+- `site/src/theme.yml`: colours (the site is dark only).
 - `site/scripts/`: theme generator, link checker, link-preview images.
 
 ## Develop

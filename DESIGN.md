@@ -19,9 +19,10 @@ Dials: ENERGY 2 / RHYTHM 3 / MOTION 1.
 | Pictures are cropped between two elements, never through a line of text | A cut line looks like a mistake. |
 | The cookie is one dark brown on orange (a CSS filter on the project's own file) | The logo's gold would vanish on the orange. |
 | Familjen Grotesk for everything | One plain family with a few odd letter shapes. Size and weight do the rest. |
-| No cards, shadows, gradients, pills or icons | Colour and type carry the page. |
-| Dark theme keeps the three colours, slightly deeper | They are the identity, and the text on them stays dark (light on HAL's green). |
-| A diagram that has a dark version uses it in both themes | One file each, and they read well on every band colour. |
+| No cards, shadows, gradients or pills | Colour and type carry the page. |
+| The only icons are the GitHub, LinkedIn and email logos, beside their names | They are easy to spot, and the name still says where the link goes. |
+| Dark only, with no theme button | The owner's choice. The text on the three colours is dark (light on HAL's green). |
+| A diagram that has a dark version uses it | It reads well on every band colour. |
 | On a phone, pictures on project pages sit on a band that reaches both edges | The picture stays as large as the screen allows. |
 | Pictures come from the project's own repository where it has one that shows it working | The project already chose how to show itself. Promotion cards and text too small to read stay out. |
 | On project pages a project's own GIF plays while it is on screen, with a Pause button | The movement is the demo. It stops off screen, on pause, and never starts under reduced motion. Its poster is a full frame, so it also works as a still. |
@@ -33,7 +34,7 @@ line each), tonsky.me and jvns.ca (flat confident colour, plain dense list),
 rauno.me (very large plain type with room around it), leerob.com, mitchellh.com
 and jarredsumner.com (a short first-person start).
 
-Light and dark follow the system, with a button to change it. Text meets WCAG AA
+Text meets WCAG AA
 (checked by the build), and links and buttons that stand alone are 44 px high on phones.
 
 ## Voice
