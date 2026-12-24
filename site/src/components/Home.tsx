@@ -1,6 +1,8 @@
 import { href } from '../lib';
 import { GROUPS, projects, type Project } from '../data/projects';
+import { site } from '../site.config.mjs';
 import { Contact } from './Chrome';
+import { Parts } from './Parts';
 import { Cookie, previews } from './visuals';
 
 const Preview = ({ slug }: { slug: string }) => {
@@ -20,10 +22,10 @@ const Item = ({ project }: { project: Project }) => (
     <h3>
       <a href={href(`projects/${project.slug}/`)}>{project.slug}</a>
       {project.slug === 'oncebitten' && <Cookie size={28} alt="" />}
+      {!project.repo && !project.parts && <span className="private">private</span>}
     </h3>
-    <p>
-      {project.note} {!project.repo && <span className="private">The code is private.</span>}
-    </p>
+    <p>{project.note}</p>
+    {project.parts && <Parts links={project.parts} />}
     <Preview slug={project.slug} />
   </li>
 );
@@ -34,7 +36,7 @@ export function Home() {
       <header className="split">
         <div className="intro">
           <h1>Brandon Guest</h1>
-          <p>I build tools to make my life easier, and other people’s too if I can.</p>
+          <p>{site.description}</p>
           <Contact />
         </div>
       </header>

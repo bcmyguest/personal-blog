@@ -9,8 +9,8 @@ static HTML. Started from
 ## Layout
 
 - `site/src/data/projects.ts`: the projects and their text.
-- `site/src/components/visuals.tsx`: pictures of the projects that have
-  a real screen or a logo.
+- `site/src/components/visuals.tsx`: pictures and recordings of the
+  projects.
 - `site/src/content/blog/`: the blog posts.
 - `DESIGN.md`: how the site should look and sound.
 - `site/src/theme.yml`: light and dark colours.

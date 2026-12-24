@@ -20,7 +20,8 @@ has the same shape, so the uniformity is deliberate.
 | Pictures come from the project's own repository where it has one that shows it working | The project already chose how to show itself. Logos, promotion cards and text too small to read stay out. |
 | On project pages the picture follows the words; ones with small text use the margin column too | They explain what was just read, and need the width to be legible. |
 | Every project with a real picture shows it on the home page, at a size you can read | The pictures say what a tool is faster than the note does. |
-| Videos wait for the reader to press play | Nothing on the page moves on its own. |
+| A project's own GIF plays while it is on screen, with a Pause button | The movement is the demo. It stops off screen, on pause, and never starts under reduced motion. |
+| Longer videos wait for the reader to press play | They need attention from the start. |
 
 Light and dark follow the system, with a button to change it. Text meets WCAG AA
 (checked by the build), and links and buttons that stand alone are 44 px high.
@@ -29,9 +30,10 @@ Light and dark follow the system, with a button to change it. Text meets WCAG AA
 
 The text is the owner's, in the first person, to one reader.
 
-- Plain words and Canadian spelling. Medium sentences next to very short ones.
-- Say what the thing is and the result. State a real limit once, flatly.
-- No apologies or put-downs of the work, and no sentence about the page itself.
+- Plain words and Canadian spelling. Full sentences with contractions and the odd
+  parenthesis; no fragments and no strings of short sentences.
+- Say what the thing is and why you'd want it. State a real limit once, flatly.
+- No aphorisms, apologies or put-downs of the work, and no sentence about the page itself.
 - Hedge when unsure.
 - No slogans, no headline claims, no paired phrases, no lists of three for rhythm.
 - Every fact comes from the project's repository or from the owner. When a line

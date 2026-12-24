@@ -131,7 +131,6 @@ figcaption,
 .topbar button,
 .contact a,
 .links a,
-.links span,
 .next a,
 .foot a,
 .list h3 a {
@@ -139,7 +138,8 @@ figcaption,
   align-items: center;
   min-height: 44px;
 }
-.topbar button {
+.topbar button,
+.loop button {
   justify-self: start;
   padding: 0;
   border: 0;
@@ -150,10 +150,12 @@ figcaption,
   text-underline-offset: 4px;
   cursor: pointer;
 }
-.topbar button[hidden] {
+.topbar button[hidden],
+.loop button[hidden] {
   display: none;
 }
-.topbar button:hover {
+.topbar button:hover,
+.loop button:hover {
   text-decoration-thickness: 3px;
 }
 .foot {
@@ -231,9 +233,6 @@ section h2 {
 .links li {
   line-height: 1.3;
 }
-.links span {
-  color: var(--c-muted);
-}
 .meta {
   margin-top: 8px;
   line-height: 1.4;
@@ -291,6 +290,27 @@ figure video,
 }
 figure > * + * {
   margin-top: 16px;
+}
+.private {
+  font-size: 16px;
+  font-weight: 400;
+}
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.parts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.loop button {
+  min-height: 44px;
+  font-size: 16px;
+}
+.on-phone {
+  display: none;
 }
 figure > a,
 figure > picture {
@@ -505,8 +525,12 @@ figure > picture {
   .foot {
     margin-top: 48px;
   }
-  .sl-wide {
+  .sl-wide,
+  .on-wide {
     display: none;
+  }
+  .on-phone {
+    display: block;
   }
   .sl-narrow {
     display: grid;

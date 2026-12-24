@@ -19,14 +19,19 @@ components to static HTML; no React runs in the browser.
   first, with its light and dark versions and a phone version when the whole
   one is too small to read. Leave out logos, promotion cards and any measured
   claim without its limits. A project with nothing worth showing gets none.
-- Videos have controls, no sound, a poster and no autoplay.
-- A picture shows made-up data, and says so when that is not obvious.
-  It never shows real names, contact details, photos of a home or real forecasts.
+- Videos have no sound and a poster. `Loop` replaces a project's GIF: the script in
+  `layouts/Page.astro` plays it while it is on screen and gives it a Pause button;
+  under reduced motion it waits for Play. `Video` waits for the reader.
+- Home pictures have no captions. A project page has one only when it explains
+  something the picture does not.
+- A picture never shows real people's names, contact details or photos of a home.
+  The HAL picture is a crop of its public-safe games page, with the owner's
+  approval; never show the people's picks, email or other tabs.
 - Describe only what the project's own docs or code support, and keep the scope
   of every number.
 - Four private projects are named with the owner's approval: `jev-debugger`,
   `HAL-Predictor`, `ple-harness`, `disaster-harness`. They have no `repo`, so the
-  page says "Code is private". Name no other private repository.
+  name has a small "private" beside it. Name no other private repository.
 - The only contact details are the ones in `site/src/site.config.mjs`.
 - Yellow (`mark`) is the one accent: the highlighter on the names under "Start
   here". oncebitten's logo is copied from its repo (`docs/media/icon*.svg`),
@@ -41,6 +46,8 @@ components to static HTML; no React runs in the browser.
   never wording. The dates are when each piece first appeared in the public
   `reading-list` repo. `site/public/Interviews*.html` and the script in
   `pages/index.astro` keep that site's old addresses working.
+- A removed project keeps its address: `site/public/projects/<slug>/index.html`
+  redirects to the home page.
 - Never commit `site/src/styles/tokens.css`: the build generates it.
 
 ## Commands
