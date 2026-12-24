@@ -341,7 +341,7 @@ figure > * + * {
 .post li > :is(p, ul) {
   margin-top: 4px;
 }
-.post a {
+.post {
   overflow-wrap: anywhere;
 }
 /* Each row stacks: the resource cells hold long bare links. */
