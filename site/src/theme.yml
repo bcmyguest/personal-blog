@@ -10,7 +10,6 @@ theme:
       line: '#c4cbd3'
       mark: '#ffd83d'
       on-mark: '#15181c'
-      rail: '#15181c'
     dark:
       canvas: '#14171b'
       panel: '#1c2025'
@@ -19,4 +18,3 @@ theme:
       line: '#3b434d'
       mark: '#ffd83d'
       on-mark: '#15181c'
-      rail: '#6d7884'

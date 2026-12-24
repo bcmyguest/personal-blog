@@ -8,6 +8,6 @@ export const getStaticPaths = () => projects.map((project) => ({ params: { slug:
 const { project } = Astro.props;
 ---
 
-<Page title={`${project.slug} | ${site.name}`} description={project.line} card={project.slug}>
+<Page title={`${project.slug} | ${site.name}`} description={project.note} card={project.slug}>
   <ProjectPage project={project} />
 </Page>

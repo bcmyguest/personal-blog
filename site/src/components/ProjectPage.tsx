@@ -1,60 +1,49 @@
 import { href } from '../lib';
 import { projects, type Project } from '../data/projects';
-import { visuals, type Visual } from './visuals';
-
-/** Figures that stay after the text on a phone, because they are long. */
-const TALL = ['local-bnb', 'switchplinth', 'temmo'];
+import { Cookie, visuals } from './visuals';
 
 export function ProjectPage({ project }: { project: Project }) {
-  const v = visuals[project.slug] as Visual | undefined;
+  const v = visuals[project.slug];
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return (
-    <main id="main" className="wrap project">
+    <main id="main" className="wrap split project">
       <header>
-        <p className="where">
-          <a href={href()}>All projects</a>
-        </p>
-        <h1>{project.slug}</h1>
-        <p className="lead">{project.line}</p>
-        <p className="meta">
-          {project.stack}. Started {project.started}.
-        </p>
-      </header>
-      <div className={v ? 'cols' : undefined}>
-        <div className="prose">
-          {project.body.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          {project.note && <p className="note">{project.note}</p>}
-          <ul className="links">
+        <h1>
+          {project.slug}
+          {project.slug === 'oncebitten' && <Cookie size={40} alt="" />}
+        </h1>
+        <ul className="links">
+          <li>
+            {project.repo ? <a href={project.repo}>{project.slug === 'templates' ? 'The repos on GitHub' : 'Code on GitHub'}</a> : <span>The code is private</span>}
+          </li>
+          {project.site && (
             <li>
-              {project.repo ? (
-                <a href={project.repo}>{project.slug === 'templates' ? 'Templates on GitHub' : 'Source on GitHub'}</a>
-              ) : (
-                <span>Code is private</span>
-              )}
+              <a href={project.site.url}>{project.site.label}</a>
             </li>
-            {project.site && (
-              <li>
-                <a href={project.site.url}>{project.site.label}</a>
-              </li>
-            )}
-          </ul>
-        </div>
+          )}
+        </ul>
+        <p className="meta">{project.stack}</p>
+        <p className="meta">Started {project.started}</p>
+      </header>
+      <div className="prose">
+        {project.body.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
         {v && (
-          <figure className={TALL.includes(project.slug) ? undefined : 'first'}>
-            <div className={`fig fig-${project.slug}`}>{v.figure}</div>
+          <figure className={`fig-${project.slug}${v.wide ? ' wide' : ''}`}>
+            {v.figure}
             {v.caption && <figcaption>{v.caption}</figcaption>}
           </figure>
         )}
+        <nav className="next" aria-label="More projects">
+          <p>
+            Next on the list: <a href={href(`projects/${next.slug}/`)}>{next.slug}</a>
+          </p>
+          <p>
+            <a href={href()}>Back to the whole list</a>
+          </p>
+        </nav>
       </div>
-      <nav className="next" aria-label="More projects">
-        <a href={href(`projects/${next.slug}/`)}>
-          <span className="meta">Next project</span>
-          <strong>{next.slug}</strong>
-          <span>{next.line}</span>
-        </a>
-      </nav>
     </main>
   );
 }

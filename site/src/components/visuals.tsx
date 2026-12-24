@@ -2,68 +2,85 @@ import type { ReactNode } from 'react';
 import type { ImageMetadata } from 'astro';
 import bnbCalendar from '../assets/bnb-calendar.webp';
 import bnbPhoto from '../assets/bnb-photo.webp';
-import bnbWide from '../assets/bnb-wide.webp';
-import bnbWideCalendar from '../assets/bnb-wide-calendar.webp';
-import halGame from '../assets/hal-game.webp';
-import halGames from '../assets/hal-games.webp';
 import map from '../assets/map.webp';
-import mapCard from '../assets/map-card.webp';
 import mapDetail from '../assets/map-detail.webp';
+import mapSites from '../assets/map-sites.webp';
 import onceDark from '../assets/oncebitten-dark.svg';
 import onceLight from '../assets/oncebitten.svg';
-import spChanges from '../assets/switchplinth-changes.webp';
 import spDecision from '../assets/switchplinth-decision.webp';
-import temmoAllowed from '../assets/temmo-allowed.webp';
-import temmoAsk from '../assets/temmo-ask.webp';
-import temmoCard from '../assets/temmo-card.webp';
+import onceFlowDark from '../assets/oncebitten-flow-dark.svg';
+import onceFlow from '../assets/oncebitten-flow.svg';
+import memory from '../assets/openmem-memory.webp';
+import memoryDark from '../assets/openmem-memory-dark.webp';
+import memoryWide from '../assets/openmem-memory-wide.webp';
+import memoryWideDark from '../assets/openmem-memory-wide-dark.webp';
+import widths from '../assets/powerline-widths.webp';
+import widthsNarrow from '../assets/powerline-widths-narrow.webp';
+import compactVideoDark from '../assets/smarter-compact-dark.mp4?url';
+import compactPoster from '../assets/smarter-compact-poster.webp';
+import compactPosterDark from '../assets/smarter-compact-poster-dark.webp';
+import compactVideo from '../assets/smarter-compact.mp4?url';
+import spMap from '../assets/switchplinth-map.webp';
+import temmoVideo from '../assets/temmo-demo.mp4?url';
+import temmoPoster from '../assets/temmo-poster.webp';
+import temmoQuestion from '../assets/temmo-question.webp';
+import wteamVideo from '../assets/wteam-demo.mp4?url';
+import wteamPoster from '../assets/wteam-poster.webp';
 import statusline from '../data/statusline.json';
 
 export interface Visual {
   figure: ReactNode;
   caption?: ReactNode;
-  /** Short version for the home page. */
-  teaser: ReactNode;
+  /** Uses the margin column too, for pictures with small text. */
+  wide?: boolean;
 }
 
-const Img = ({ src, alt, first }: { src: ImageMetadata; alt: string; first?: boolean }) => (
-  <img src={src.src} width={src.width} height={src.height} alt={alt} decoding="async" fetchPriority={first ? 'high' : undefined} />
+interface Picture {
+  src: ImageMetadata;
+  /** Replaces the picture on phones, where the whole one is too small to read. */
+  phone?: ImageMetadata;
+  alt: string;
+}
+
+const Img = ({ src, phone, alt }: Picture) => (
+  <picture>
+    {phone && <source media="(max-width: 760px)" srcSet={phone.src} width={phone.width} height={phone.height} />}
+    <img src={src.src} width={src.width} height={src.height} alt={alt} loading="lazy" decoding="async" />
+  </picture>
 );
 
-const Logo = ({ alt }: { alt: string }) => (
-  <div className="logo">
-    <img className="on-light" src={onceLight.src} width={200} height={200} alt={alt} />
-    <img className="on-dark" src={onceDark.src} width={200} height={200} alt={alt} />
-  </div>
-);
-
-/** A wide picture that swaps for a closer one on a phone, so its text stays readable. */
-const WideImg = ({ src, near, alt }: { src: ImageMetadata; near: ImageMetadata; alt: string }) => (
-  <a href={src.src}>
-    <picture>
-      <source media="(max-width: 760px)" srcSet={near.src} width={near.width} height={near.height} />
-      <Img src={src} alt={alt} />
-    </picture>
-    <span className="sr">Open the wide picture</span>
-  </a>
-);
-
-const FullSize = (props: { src: ImageMetadata; alt: string }) => (
+const FullSize = (props: Picture) => (
   <a href={props.src.src}>
     <Img {...props} />
     <span className="sr">Open at full size</span>
   </a>
 );
 
-const LazyImg = ({ src, alt }: { src: ImageMetadata; alt: string }) => (
-  <img src={src.src} width={src.width} height={src.height} alt={alt} loading="lazy" decoding="async" />
+/** Starts only when the reader presses play, so nothing moves on its own. */
+const Video = ({ src, poster, label }: { src: string; poster: ImageMetadata; label: string }) => (
+  <video src={src} poster={poster.src} width={poster.width} height={poster.height} aria-label={label} controls muted playsInline preload="metadata" />
 );
 
-function StatusLines({ width, rows }: { width: 'wide' | 'narrow'; rows?: number }) {
+const Themed = ({ light, dark }: { light: ReactNode; dark: ReactNode }) => (
+  <>
+    <div className="on-light">{light}</div>
+    <div className="on-dark">{dark}</div>
+  </>
+);
+
+export const Cookie = ({ size, alt }: { size: number; alt: string }) => (
+  <span className="cookie">
+    <img className="on-light" src={onceLight.src} width={size} height={size} alt={alt} />
+    <img className="on-dark" src={onceDark.src} width={size} height={size} alt={alt} />
+  </span>
+);
+
+export function StatusLines({ width, rows }: { width: 'wide' | 'narrow'; rows?: number }) {
   return (
     <div className={`sl sl-${width}`}>
       {statusline[width].slice(0, rows).map((r) => (
-        <div key={r.theme} className="sl-row">
-          <div className="sl-name">{r.theme}</div>
+        <div key={r.theme}>
+          {rows !== 1 && <div className="sl-name">{r.theme}</div>}
           <div className="sl-bar" role="img" aria-label={`Status line in ${r.theme}: folder, model, tokens${width === 'wide' ? ', cost, time and effort' : ''}`}>
             {r.segments.map(([text, color, background], i) => (
               <span key={i} style={{ color: color ?? undefined, background: background ?? undefined }}>
@@ -77,93 +94,99 @@ function StatusLines({ width, rows }: { width: 'wide' | 'narrow'; rows?: number 
   );
 }
 
-const cookie = <Logo alt="oncebitten logo: a cookie with a bite taken out" />;
+const MAP_ALT = 'Map of the Texas coast around Houston. Blue squares are observed areas and coloured dots are sites, such as wells and pipeline junctions.';
+const MEMORY_ALT =
+  'Diagram. Repos, notes, papers and feeds go through the openmem indexer into one memory provider (Hindsight, mem0 or Cognee). Claude Code, Codex, Cursor and OpenCode reach it through openmem’s MCP tools.';
+const FLOW_ALT = 'Flowchart. A repeated mistake is triaged. If it can be a rule, a draft is written as proposed and replayed, and ends up proven or unproven. If not, it is queued as a finding.';
+const COMPACT_LABEL = 'Animated diagram, 14 seconds, no sound. The context fills up, the oldest messages move to a saved transcript, and a short pointer stays in their place.';
 
-/** Projects with a real screen or logo. The others have a summary only. */
-export const visuals: Record<string, Visual> = {
+/** Small pictures under a note on the home page. */
+export const previews: Partial<Record<string, ReactNode>> = {
+  temmo: <Img src={temmoQuestion} alt="An agent’s question in temmo: should C clear only the last entry, or everything? There is a button for each answer." />,
+  switchplinth: <Img src={spDecision} alt="One decision in switchplinth, with Apache Kafka not selected and Amazon SQS selected." />,
+  'openlayers-poc': (
+    <>
+      <Img src={mapSites} alt="Map with blue squares for observed areas and coloured dots for sites." />
+      <small>Map data © OpenStreetMap contributors</small>
+    </>
+  ),
+};
+
+/** Pictures on project pages. Most come from the project's own repository. */
+export const visuals: Partial<Record<string, Visual>> = {
   temmo: {
     figure: (
-      <div className="phones">
-        <FullSize src={temmoAsk} alt="Chat in temmo on a phone. The agent has written an export and asks for permission to run npm test. The card has an Allow and a Deny button." />
-        <FullSize src={temmoAllowed} alt="The same chat after Allow: the card is marked answered and reads Answer sent, waiting for the agent." />
-      </div>
+      <Video
+        src={temmoVideo}
+        poster={temmoPoster}
+        label="Demo of temmo on a phone, 30 seconds, no sound. Someone asks for a calculator app, answers the agent’s question, allows a commit and gets a picture of the result."
+      />
     ),
-    caption: 'The phone app, with a made-up project. First: the agent asks to run the tests. Second: you tapped Allow, and the answer is on its way back.',
-    teaser: <Img src={temmoCard} alt="A coding agent asks on the phone for permission to run npm test, with an Allow and a Deny button." first />,
+    caption: 'The demo from the repo: two agents build a small calculator. 30 seconds, no sound.',
   },
-  oncebitten: { figure: cookie, teaser: cookie },
+  oncebitten: {
+    figure: <Themed light={<Img src={onceFlow} alt={FLOW_ALT} />} dark={<Img src={onceFlowDark} alt={FLOW_ALT} />} />,
+    caption: 'What happens when a mistake repeats. Replay is where the draft gets tested on examples.',
+  },
+  wteam: {
+    figure: (
+      <Video
+        src={wteamVideo}
+        poster={wteamPoster}
+        label="Terminal recording of wteam, 20 seconds, no sound. Four tickets are added, workers and reviewers pick them up, and all four end as done."
+      />
+    ),
+    caption: 'Four tickets going through. The agents in this recording are scripted stand-ins, so ignore the token counts.',
+    wide: true,
+  },
+  openmem: {
+    figure: (
+      <Themed light={<Img src={memoryWide} phone={memory} alt={MEMORY_ALT} />} dark={<Img src={memoryWideDark} phone={memoryDark} alt={MEMORY_ALT} />} />
+    ),
+    wide: true,
+  },
+  'smarter-compact': {
+    figure: (
+      <Themed
+        light={<Video src={compactVideo} poster={compactPoster} label={COMPACT_LABEL} />}
+        dark={<Video src={compactVideoDark} poster={compactPosterDark} label={COMPACT_LABEL} />}
+      />
+    ),
+    caption: 'A 14 second animation of what stays in the prompt and what gets moved out.',
+    wide: true,
+  },
   'local-bnb': {
     figure: (
-      <div className="stack">
-        <WideImg src={bnbWide} near={bnbPhoto} alt="The rental site for a made-up cottage: its name, a menu, and drawings of the cottage by a lake." />
-        <WideImg src={bnbWideCalendar} near={bnbCalendar} alt="The booking calendar further down the page. Red, crossed-out days are booked on Airbnb, blue days are booked privately, and plain days are free." />
+      <div className="pair">
+        <FullSize src={bnbPhoto} alt="Phone view of a rental site: Heron Point Cottage, with a drawing of a cottage by a lake" />
+        <FullSize src={bnbCalendar} alt="Its calendar for June 2027. Red, crossed-out days are booked on Airbnb, blue days are booked privately, plain days are free." />
       </div>
     ),
-    caption: 'The site running with a made-up cottage, drawn pictures and made-up bookings. Red days are booked on Airbnb, blue days are booked privately, the rest are free.',
-    teaser: (
-      <>
-        <div className="screens">
-          <LazyImg src={bnbPhoto} alt="Phone view of a rental site: Heron Point Cottage, with a drawing of a cottage by a lake" />
-          <LazyImg src={bnbCalendar} alt="Its calendar for June 2027: booked days are red or blue, free days are plain" />
-        </div>
-        <p className="credit">Made-up cottage and bookings</p>
-      </>
-    ),
-  },
-  'HAL-Predictor': {
-    figure: <WideImg src={halGames} near={halGame} alt="Made-up forecast cards. Green Bay Packers 64%, Chicago Bears 36%. Kansas City Chiefs 71%, Denver Broncos 29%. Each card shows the projected score and the betting line." />,
-    caption: 'From the site, filled with made-up numbers. These are not real forecasts.',
-    teaser: (
-      <>
-        <LazyImg src={halGame} alt="Made-up forecast card for one game: Green Bay Packers 64%, marked as the pick, Chicago Bears 36%, with the projected score below" />
-        <p className="credit">Made-up numbers, not a real forecast</p>
-      </>
-    ),
-  },
-  'openlayers-poc': {
-    figure: <WideImg src={map} near={mapDetail} alt="Map of the Texas coast around Houston. Blue squares are observed areas and coloured dots are sites, such as wells and pipeline junctions." />,
-    caption: (
-      <>
-        The map running with the small generated sample. Squares are observed areas, dots are sites. No emissions fall in this view. Map data ©{' '}
-        <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
-      </>
-    ),
-    teaser: (
-      <>
-        <LazyImg src={mapCard} alt="Map around Houston with blue squares for observed areas and coloured dots for sites" />
-        <p className="credit">Made-up sites and areas. Map data © OpenStreetMap contributors</p>
-      </>
-    ),
+    caption: 'The cottage and the bookings are made up. Red days are Airbnb, blue days are private.',
   },
   switchplinth: {
-    figure: (
-      <div className="stack">
-        <FullSize src={spDecision} alt="One decision, event delivery for food orders, with its two options: Apache Kafka, not selected, and Amazon SQS, selected. Each option lists its reasons and source document." />
-        <FullSize src={spChanges} alt="What the switch from Apache Kafka to Amazon SQS changes: parts added and removed, and one unmet requirement, because the Order Service needs replay and Amazon SQS lacks it." />
-      </div>
-    ),
-    caption: 'Two parts of one screen, running on the repo’s sample food-delivery project. Above: Amazon SQS picked instead of Apache Kafka. Below: what that choice would change.',
-    teaser: (
+    figure: <FullSize src={spMap} phone={spDecision} alt="Map of a food delivery system with a side panel. In the panel, event delivery has been switched from Apache Kafka to Amazon SQS." />,
+    caption: 'The sample food delivery project, with SQS picked instead of Kafka.',
+    wide: true,
+  },
+  'openlayers-poc': {
+    figure: <FullSize src={map} phone={mapDetail} alt={MAP_ALT} />,
+    caption: (
       <>
-        <LazyImg src={spDecision} alt="One decision with its two options side by side: Apache Kafka, not selected, and Amazon SQS, selected, each with its reasons" />
-        <p className="credit">Sample food-delivery project</p>
+        The small sample, with made-up sites around Houston. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
       </>
     ),
+    wide: true,
   },
   'powerline-claude': {
     figure: (
       <>
         <StatusLines width="wide" />
         <StatusLines width="narrow" />
+        <FullSize src={widths} phone={widthsNarrow} alt="One status line in terminals from 160 down to 40 columns. As it narrows, the time, effort, cost and branch disappear and the path gets shorter." />
       </>
     ),
-    caption: 'Output of the program for one sample session in four themes, drawn with its own colours. On a narrow screen you see its 36-column output, which drops the segments that do not fit.',
-    teaser: (
-      <>
-        <StatusLines width="wide" rows={3} />
-        <StatusLines width="narrow" rows={3} />
-        <p className="sl-note">In a narrow terminal like this one, cost and time are dropped.</p>
-      </>
-    ),
+    caption: 'Four themes, and a bar that gets shorter as the terminal does.',
+    wide: true,
   },
 };
