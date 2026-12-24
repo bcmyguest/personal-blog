@@ -28,5 +28,5 @@ pnpm build   # fails on a broken link or a text colour below WCAG AA contrast
 
 ## License
 
-Apache-2.0. The fonts are Literata (SIL OFL 1.1) and a glyph
+Apache-2.0. The fonts are Literata and Bricolage Grotesque (SIL OFL 1.1) and a glyph
 subset of JetBrainsMono Nerd Font (SIL OFL 1.1).

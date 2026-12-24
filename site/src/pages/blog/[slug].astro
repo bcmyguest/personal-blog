@@ -10,14 +10,16 @@ const { Content } = await render(post);
 ---
 
 <Page title={`${post.data.title} | ${site.name}`} description={post.data.description} card={`blog-${post.id}`}>
-  <main id="main" class="wrap split project">
-    <header>
-      <h1>{post.data.title}</h1>
-      <p class="meta"><time datetime={day(post.data.date).iso}>{day(post.data.date).text}</time></p>
+  <main id="main">
+    <header class="band">
+      <div class="wrap title"><h1>{post.data.title}</h1></div>
     </header>
-    <article class="prose post">
-      <Content />
+    <div class="wrap page">
+      <p class="meta"><time datetime={day(post.data.date).iso}>{day(post.data.date).text}</time></p>
+      <article class="prose post">
+        <Content />
+      </article>
       <p class="next"><a href={href('blog/')}>All posts</a></p>
-    </article>
+    </div>
   </main>
 </Page>

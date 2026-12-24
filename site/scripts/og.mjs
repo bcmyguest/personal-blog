@@ -8,8 +8,8 @@ const OUT = new URL('../public/og/', import.meta.url);
 
 const description = (html) => html.match(/<meta name="description" content="([^"]*)"/)[1];
 const card = (title, note, css) => `<!doctype html><html data-theme="light"><style>${css}
-body{width:1200px;height:630px;padding:72px 88px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-h1{font-size:64px}p{font-size:36px;line-height:1.45;margin-top:28px}b{font-size:28px;font-weight:400}</style>
+body{background:var(--c-band);color:var(--c-on-band);width:1200px;height:630px;padding:72px 88px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+h1{font-size:${title.length > 24 ? 72 : 104}px;color:var(--c-mark)}p{font-size:36px;line-height:1.4;margin-top:28px}b{font-size:28px;font-weight:400}</style>
 <div><h1>${title}</h1><p>${note}</p></div><b>${title === 'Brandon Guest' ? '' : 'Brandon Guest, '}bcmyguest.com</b>`;
 
 mkdirSync(OUT, { recursive: true });

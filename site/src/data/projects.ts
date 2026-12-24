@@ -62,7 +62,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'HAL-Predictor',
-    note: 'Predicts NFL games every week and learns from the results as they come in. I started it in 2017. The original picks about 64% of winners, and the best of the newer models get about 67% using the betting spread and 65% without it.',
+    note: 'Predicts NFL games every week and learns from the results as they come in. I started it in 2017, and the best model so far has picked about 67% of winners using the betting spread.',
     group: 'first',
     stack: 'Python, Streamlit, Docker',
     started: 'September 2017',
@@ -89,7 +89,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'openmem',
-    note: 'There are a lot of memory systems for agents and they all work a little differently. This lets you use Hindsight, mem0 or Cognee with whichever coding agent you like.',
+    note: 'There are a lot of memory systems for agents and they all work a little differently. This lets you use Hindsight, mem0 or Cognee with Claude Code, Codex, Cursor or OpenCode.',
     group: 'agents',
     stack: 'JavaScript, Python, Docker',
     started: 'October 2026',
@@ -206,7 +206,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'templates',
-    note: 'Starter repos with the CI, commit hooks and releases already set up.',
+    note: 'Starter repos with the CI and commit hooks already set up. All of them except the docs site come with a release workflow too.',
     group: 'setup',
     stack: 'GitHub Actions, pre-commit, Shell',
     started: 'November 2026',

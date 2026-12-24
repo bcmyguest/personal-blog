@@ -8,16 +8,16 @@ components to static HTML; no React runs in the browser.
 - Read `DESIGN.md` before changing the look, and its "Voice" section before
   changing any wording.
 - A project needs an entry in `site/src/data/projects.ts`. The array order is
-  the order on the home page and of the "Next" links; `GROUPS` sets
-  the sections. `note` is the home page text and the link preview; `body` is the
+  the order of the "Next" links and, within each section of `GROUPS`, of the
+  home page, which puts the projects with a picture first. `note` is the home page text and the link preview; `body` is the
   project page.
 - First person is the owner speaking. Never write a story, feeling, use or
   opinion that a repository or the owner has not stated.
 - Pictures live in `site/src/components/visuals.tsx`: `visuals` for project
   pages, `previews` for the home page. A project with a real
-  picture shows it in both. Use the project's own image
-  first, with its light and dark versions and a phone version when the whole
-  one is too small to read. Leave out logos, promotion cards and any measured
+  picture shows it in both, on a green `.plate`. Use the project's own image
+  first, in its dark version when it has one, with a phone version when the whole
+  one is too small to read. Leave out promotion cards and any measured
   claim without its limits. A project with nothing worth showing gets none.
 - Videos have no sound and a poster. `Loop` replaces a project's GIF: the script in
   `layouts/Page.astro` plays it while it is on screen and gives it a Pause button;
@@ -33,8 +33,8 @@ components to static HTML; no React runs in the browser.
   `HAL-Predictor`, `ple-harness`, `disaster-harness`. They have no `repo`, so the
   name has a small "private" beside it. Name no other private repository.
 - The only contact details are the ones in `site/src/site.config.mjs`.
-- Yellow (`mark`) is the one accent: the highlighter on the names under "Start
-  here". oncebitten's logo is copied from its repo (`docs/media/icon*.svg`),
+- Marigold (`mark`) is the one accent: the owner's name on the home page.
+  oncebitten's logo is copied from its repo (`docs/media/icon*.svg`),
   never redrawn.
 - Colours live in `site/src/theme.yml`; the build rejects text below WCAG AA.
   Branding and URLs live in `site/src/site.config.mjs`.

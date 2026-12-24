@@ -9,14 +9,14 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime()
 ---
 
 <Page title={`Blog | ${site.name}`} description={intro} card="blog">
-  <main id="main" class="wrap">
-    <div class="split">
-      <div class="intro"><h1>Blog</h1><p>{intro}</p></div>
-    </div>
-    <ul class="posts">
+  <main id="main">
+    <header class="band">
+      <div class="wrap title"><h1>Blog</h1><p>{intro}</p></div>
+    </header>
+    <ul class="wrap posts">
       {
         posts.map((post) => (
-          <li class="split">
+          <li>
             <time datetime={day(post.data.date).iso}>{day(post.data.date).text}</time>
             <h2>
               <a href={href(`blog/${post.id}/`)}>{post.data.title}</a>

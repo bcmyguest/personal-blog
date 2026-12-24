@@ -23,9 +23,9 @@ export const contrast = (a, b) => {
 
 const PAIRS = [
   ['ink', 'canvas'],
-  ['ink', 'panel'],
   ['muted', 'canvas'],
-  ['muted', 'panel'],
+  ['on-band', 'band'],
+  ['mark', 'band'],
   ['on-mark', 'mark'],
 ];
 const failures = [];

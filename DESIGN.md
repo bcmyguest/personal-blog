@@ -1,27 +1,30 @@
 # Design
 
-A personal page by someone who keeps a public reading list: a list of names,
-each with a short honest note. The reading happens in the text.
+Design read: one person's project page, for people who might use the tools. It
+shows the projects working, big enough to read, in one frame.
 
-Dial: ENERGY 1 / RHYTHM 1 / MOTION 1. A list is easiest to scan when every entry
-has the same shape, so the uniformity is deliberate.
+Dials: ENERGY 2 / RHYTHM 3 / MOTION 2.
 
 ## Look
 
 | Decision | Reason |
 |---|---|
-| Section names in a left margin, notes beside them | You can scan the sections without reading the notes. On a phone the margin folds above the list. |
-| One text column, about 65 characters wide | The notes are sentences and need a readable line. |
-| Literata for everything | A typeface drawn for reading books on screens. One family is enough for a list. |
-| Name at 32 px, no hero | The name says whose page it is. The list is the content. |
-| Cool grey paper, near-black ink | Neutral, so the one accent stands out. |
-| Yellow highlighter on the names under "Start here" | It does what a highlighter does in a book: marks what to read first. Nowhere else, except a pressed link. |
-| No cards, frames, icons or shadows | Nothing on the page needs a box to be understood. |
-| Pictures come from the project's own repository where it has one that shows it working | The project already chose how to show itself. Logos, promotion cards and text too small to read stay out. |
-| On project pages the picture follows the words; ones with small text use the margin column too | They explain what was just read, and need the width to be legible. |
-| Every project with a real picture shows it on the home page, at a size you can read | The pictures say what a tool is faster than the note does. |
-| A project's own GIF plays while it is on screen, with a Pause button | The movement is the demo. It stops off screen, on pause, and never starts under reduced motion. |
-| Longer videos wait for the reader to press play | They need attention from the start. |
+| Dark green and marigold | The gold comes from the oncebitten cookie. The green sets it off and sits well behind both dark and light screenshots. |
+| A green band with the title at the top of every page | It ties the home page, projects and posts together. |
+| The name across the full width of the home page, in marigold | It is the one focal point, and it says whose page it is. Marigold appears again only on the cookie and a pressed link. |
+| Every picture sits on a green plate: same colour, same corner, same margin | The projects all look different. The plate makes them one set. |
+| temmo, oncebitten and HAL-Predictor each get a layout of their own | They are the three to read first, and a phone, a logo and a row of cards need different shapes. |
+| Other projects with a picture: words in a narrow left column, picture in a wide right one | The names line up down the left edge, so the page can be scanned. |
+| Projects without a picture: name on the left, note on the right, a line between | It is a list, on the same two columns. |
+| A picture with small text takes the full width (`wide`) | openmem's diagram and HAL's cards need it to be readable. |
+| Diagrams use their dark version in both themes | The plate is always green, so the picture on it does not change. |
+| Bricolage Grotesque for headings | Its uneven, slightly wonky shapes have character at large sizes. |
+| Literata for text | It is made for reading, and the notes and posts are sentences. |
+| No icons, shadows, pills or gradients | The pictures do that work. |
+| On a phone the plate reaches both edges | The picture stays as large as the screen allows. |
+| Pictures come from the project's own repository where it has one that shows it working | The project already chose how to show itself. Promotion cards and text too small to read stay out. |
+| A project's own GIF plays while it is on screen, with a Pause button | The movement is the demo. It stops off screen, on pause, and never starts under reduced motion. Its poster is a full frame, so it also works as a still. |
+| Longer videos on project pages wait for the reader to press play | They need attention from the start. |
 
 Light and dark follow the system, with a button to change it. Text meets WCAG AA
 (checked by the build), and links and buttons that stand alone are 44 px high.
