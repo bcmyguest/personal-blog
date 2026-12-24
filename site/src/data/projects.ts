@@ -62,14 +62,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'HAL-Predictor',
-    note: 'Predicts NFL games every week and learns from the results as they come in. I started it in 2017. The original picks about 64% of winners, and the best of the newer models get about 67% using the betting spread and 65% without it.',
+    note: 'Predicts NFL games every week and learns from the results as they come in. I started it in 2017.',
     group: 'first',
     stack: 'Python, Streamlit, Docker',
     started: 'September 2017',
     body: [
       'HAL rates every team’s attack and defence, uses those ratings to predict the next week’s games, and then adjusts them once the scores are in.',
       'It’s easy to look smart about games that have already been played, so I test it by replaying past seasons in order, and it has to predict each game before it’s allowed to see the score.',
-      'The original HAL picked 63.8% of winners from 2018 to 2024. There have been several hundred newer models since then. The best one that uses the betting spread picked 66.9% over 2,198 games (2018 to 2025), and the best one that never looks at a betting line picked 64.6% over 2,992 games (2013 to 2023). The seasons are different, so you can’t compare the three directly, and when you keep the best of that many tries some of it is luck, so expect a bit less from them on a new season.',
       'There’s a private site that shows each game’s win chance and projected score next to the betting line, and an email with the weekend’s picks goes out on Sunday morning.',
     ],
   },
