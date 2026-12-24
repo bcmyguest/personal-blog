@@ -36,7 +36,7 @@ export const projects: Project[] = [
     body: [
       'Coding agents stop a lot, either to ask you something or to wait for approval. temmo runs them on your own machine (Claude Code, Codex, OpenCode and some others) and gives you an app on your phone, so you can answer, approve a command or merge the result from wherever you are.',
       'Agents can also work as a team, where one leads, one writes the code and one reviews it. Sessions you start from the phone run in a sandbox (NVIDIA OpenShell). Messages stay on your machine and your private network.',
-      'The host has to run Linux for now. If you use one agent and sit there watching it anyway, you probably don’t need this.',
+      'The host has to run Linux for now.',
     ],
   },
   {
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     body: [
       'oncebitten keeps track of corrections, reverts and failing tests on your machine. If the same mistake shows up in two sessions, it suggests a rule. You can also just tell it the rule yourself.',
       'Once you approve it, the rule runs in the agent, when you push, and in CI. In the agent it can refuse a command before it runs, or report a bad edit right after it’s made, and if you try to push a bad edit it stops the push.',
-      'It works with Claude Code, Codex, Copilot, Cursor, OpenCode and Pi.',
+      'It works with Claude Code, Codex, Copilot, Cursor, OpenCode and Pi. It’s still pre-alpha.',
     ],
   },
   {
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     body: [
       'You write the tickets, and wteam gives each one to a worker and then sends the result to a separate reviewer. If the review fails, the ticket goes back to the worker with the findings, otherwise it becomes a commit.',
       'Several pairs can run at once, and the messages between them are plain files you can read afterwards.',
-      'It isn’t cheap. In a benchmark of 34 small exercises, four Haiku workers with Sonnet reviewers passed 28 for $12.23. One Sonnet session on its own passed 27 for $0.79. If the work is small, just use the one session.',
+      'It isn’t cheap. In one run of each setup, on 34 small exercises with hidden tests, four Haiku workers with Sonnet reviewers passed 28 for $12.23, and one Sonnet session on its own passed 27 for $0.79. If the work is small, just use the one session.',
     ],
   },
   {
@@ -147,7 +147,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'skill-injector',
-    note: 'Finds the skill that fits your prompt. It helps if you have too many of them (see above), but if you only have a few you can skip this one.',
+    note: 'Finds the skill that fits your prompt. It helps if you have too many of them, but if you only have a few you can skip this one.',
     group: 'agents',
     stack: 'Rust',
     started: 'June 2026',
@@ -166,7 +166,7 @@ export const projects: Project[] = [
     started: 'July 2026',
     repo: gh('powerline-claude'),
     body: [
-      'You choose what goes in the bar, the order and the theme, or you can write your own theme in YAML. If your terminal is narrow, it shortens the path and drops whatever doesn’t fit.',
+      'It’s a status line for Claude Code. You choose what goes in the bar, the order and the theme, or you can write your own theme in YAML. If your terminal is narrow, it shortens the path and drops whatever doesn’t fit.',
       'It’s one Rust binary, for Linux and macOS. It was inspired by starship-claude and powerline-go.',
     ],
   },
@@ -185,7 +185,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'config',
-    note: 'My Linux setup: Neovim, the shell and the tools around them. It’s built for me, so I’d read it for ideas before running it.',
+    note: 'My Linux setup: Neovim, the shell and the tools around them. It’s built around my own setup, so read it before you run it.',
     group: 'setup',
     stack: 'Lua, Ansible, Neovim',
     started: 'November 2025',
@@ -193,7 +193,6 @@ export const projects: Project[] = [
     body: [
       'It’s a few Ansible playbooks. The main one installs Neovim, my plugins and the command line tools around them on Debian, Ubuntu, Fedora or Arch. The others add Docker and coding tools, or what you need to run AI models locally. You can run them again when something changes.',
       'The plugin versions are pinned, and CI starts the editor on every change to check that it still opens.',
-      'If you do run it, I’d try it on a machine you don’t care about first.',
     ],
   },
   {
@@ -254,7 +253,7 @@ export const projects: Project[] = [
     started: 'August 2025',
     repo: gh('openlayers-poc'),
     body: [
-      'You can turn three layers on and off: the areas that were observed, the sites and the emissions. Sites that are close together become one marker until you zoom in, and you can click a marker for the details.',
+      'It’s a map of emission sites. You can turn three layers on and off: the areas that were observed, the sites and the emissions. Sites that are close together become one marker until you zoom in, and you can click a marker for the details.',
       'A script makes the data. There’s a small sample to start with, or a full set of 500,000 observations and 50,000 sites.',
     ],
   },
@@ -286,14 +285,12 @@ export const projects: Project[] = [
   },
   {
     slug: 'ple-harness',
-    note: 'My entry for Physical-Engineering’s Last Exam, an engineering competition for AI agents. It checks that the files exist before the agent gets to say it’s done.',
+    note: 'My entry for Physical-Engineering’s Last Exam, an engineering competition for AI agents.',
     group: 'open',
     stack: 'Python, TypeScript',
     started: 'December 2026',
     body: [
-      'Agents that work on something for hours can stop too early. They describe a plan, or leave a file out, and call it done.',
-      'This runs the Pi coding agent on the competition’s tasks. When the agent wants to stop, it checks that the files it was asked for exist and open properly, and sends the agent back if they don’t. It uses smarter-compact (also mine) for the long sessions.',
-      'It started from the organisers’ sample and it’s still a work in progress, and I haven’t put any scores here.',
+      'This is my entry for Physical-Engineering’s Last Exam, an engineering competition for AI agents. It’s still a work in progress and the competition is still open, so there’s not much to say about it here yet.',
     ],
   },
   {

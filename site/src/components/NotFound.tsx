@@ -6,7 +6,7 @@ export function NotFound() {
       <div className="intro">
         <h1>Nothing here</h1>
         <p>
-          There’s no page at this address. Everything I have is on <a href={href()}>the list</a>.
+          There’s no page at this address. The projects are all on <a href={href()}>the list</a>.
         </p>
       </div>
     </main>
