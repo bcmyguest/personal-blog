@@ -568,6 +568,9 @@ figcaption,
   .page {
     padding-top: 28px;
   }
+  .post h2 {
+    font-size: 27px;
+  }
   .page figure {
     margin-top: 32px;
   }
