@@ -27,10 +27,8 @@ jobs:
           cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - run: pnpm typecheck
       - run: pnpm build
-        env:
-          SITE_URL: https://${{ github.repository_owner }}.github.io
-          BASE_PATH: /${{ github.event.repository.name }}/
 
   # A repo made from the template must run scripts/init.sh first.
   placeholders:

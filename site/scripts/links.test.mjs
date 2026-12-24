@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { checkLinks } from './lib/links.mjs';
 
-const BASE = '/template-docs-site/';
+const BASE = '/personal-blog/';
 const ORIGIN = 'https://bcmyguest.github.io';
 
 function dist(files) {
@@ -55,4 +55,9 @@ test('absolute URLs under the site origin and base are checked', () => {
   const errors = checkLinks(d, { base: BASE, origin: ORIGIN }).errors;
   assert.equal(errors.length, 1);
   assert.match(errors[0], /og\.png/);
+});
+
+test('a sibling site on the same host is external', () => {
+  const d = dist({ 'index.html': `<a href="${ORIGIN}/other-project/">o</a>` });
+  assert.deepEqual(checkLinks(d, { base: BASE, origin: ORIGIN }).errors, []);
 });

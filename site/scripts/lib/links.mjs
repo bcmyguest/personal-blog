@@ -16,7 +16,7 @@ const SKIP_SCHEME = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
 
 /**
  * @param {string} dist built directory
- * @param {{ base: string, origin?: string }} opts base like "/template-docs-site/"; origin like "https://host"
+ * @param {{ base: string, origin?: string }} opts base like "/personal-blog/"; origin like "https://host"
  */
 export function checkLinks(dist, { base, origin }) {
   const baseDir = base.endsWith('/') ? base : `${base}/`;
@@ -53,6 +53,8 @@ export function checkLinks(dist, { base, origin }) {
     for (const raw of refs) {
       let href = raw.replace(/&amp;/g, '&');
       if (!href) continue;
+      // Another site on the same host, such as a sibling project's Pages site.
+      if (origin && href.startsWith(`${origin}/`) && !href.startsWith(`${origin}${baseDir}`)) continue;
       if (origin && href.startsWith(origin)) href = href.slice(origin.length) || '/';
       if (SKIP_SCHEME.test(href)) continue;
       links++;
