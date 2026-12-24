@@ -69,7 +69,7 @@ export const projects: Project[] = [
     body: [
       'HAL rates every team’s attack and defence, uses those ratings to predict the next week’s games, and then adjusts them once the scores are in.',
       'It’s easy to look smart about games that have already been played, so I test it by replaying past seasons in order, and it has to predict each game before it’s allowed to see the score.',
-      'There’s a private site that shows each game’s win chance and projected score next to the betting line, and an email with the weekend’s picks goes out on Sunday morning.',
+      'There’s a private site that shows each game’s win chance and projected score, and an email with the weekend’s picks goes out on Sunday morning.',
     ],
   },
   {

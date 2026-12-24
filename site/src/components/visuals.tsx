@@ -148,7 +148,7 @@ const COMPACT_LABEL =
 const SCRATCH_LABEL =
   'Animated diagram, no sound. The agent writes its goal, status and decisions to a scratchpad, and the scratchpad goes back into the prompt after a trim.';
 const HAL_ALT =
-  'Forecast cards from HAL for week 16 of 2026, including Chicago picked over Green Bay. A card has recent results, a projected score and the betting line.';
+  'Forecast cards from HAL for week 16 of 2026, including Chicago picked over Green Bay. A card has each team’s recent results and its chance of winning.';
 const BNB_ALT = 'Rental site for Heron Point Cottage, with drawings of a cottage by a lake.';
 
 const flow = <Themed light={<Img src={onceFlow} alt={FLOW_ALT} />} dark={<Img src={onceFlowDark} alt={FLOW_ALT} />} />;
