@@ -15,12 +15,10 @@ export const Contact = () => (
   </ul>
 );
 
-export function TopBar() {
+export function TopBar({ home }: { home: boolean }) {
   return (
     <header className="wrap topbar">
-      <a className="home" href={href()}>
-        {site.name}
-      </a>
+      {home ? <span /> : <a href={href()}>{site.name}</a>}
       <button type="button" id="theme" hidden>
         Dark theme
       </button>
@@ -31,9 +29,8 @@ export function TopBar() {
 export function Footer() {
   return (
     <footer className="wrap foot">
-      <Contact />
       <p>
-        Built with React and Astro. <a href={site.repoUrl}>Source of this site</a>
+        <a href={site.repoUrl}>The code for this site</a>
       </p>
     </footer>
   );

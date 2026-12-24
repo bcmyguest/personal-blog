@@ -1,50 +1,49 @@
 import { href } from '../lib';
 import { GROUPS, projects, type Project } from '../data/projects';
 import { Contact } from './Chrome';
-import { visuals } from './visuals';
+import { Cookie, previews, StatusLines } from './visuals';
 
-const Name = ({ project }: { project: Project }) => (
-  <h3>
-    <a href={href(`projects/${project.slug}/`)}>{project.slug}</a>
-  </h3>
-);
-
-const Pictured = ({ project }: { project: Project }) => (
-  <li className="entry">
-    <div className="entry-text">
-      <Name project={project} />
-      <p>
-        {project.line} {!project.repo && 'Code is private.'}
-      </p>
-    </div>
-    <div className={`fig teaser teaser-${project.slug}`}>{visuals[project.slug].teaser}</div>
-  </li>
-);
-
-const Summary = ({ project }: { project: Project }) => (
-  <li className="row">
-    <Name project={project} />
+const Item = ({ project }: { project: Project }) => (
+  <li>
+    <h3>
+      <a href={href(`projects/${project.slug}/`)}>{project.slug}</a>
+      {project.slug === 'oncebitten' && <Cookie size={28} alt="" />}
+    </h3>
     <p>
-      {project.line} {project.use} {!project.repo && 'Code is private.'}
+      {project.note} {!project.repo && <span className="private">The code is private.</span>}
     </p>
+    {previews[project.slug] && <div className="preview">{previews[project.slug]}</div>}
+    {project.slug === 'powerline-claude' && (
+      <div className="bar">
+        <StatusLines width="wide" rows={1} />
+        <StatusLines width="narrow" rows={1} />
+      </div>
+    )}
   </li>
 );
 
 export function Home() {
   return (
     <main id="main" className="wrap">
-      <header className="intro">
-        <h1>If something annoys me twice, I build a tool for it.</h1>
-        <p className="lead">Then I share it, so it can save you the trouble too. Most of the code is public.</p>
-        <Contact />
+      <header className="split">
+        <div className="intro">
+          <h1>Brandon Guest</h1>
+          <p>
+            I build tools to make my life easier, and other people’s too if I can. This is a list of them with a short note on each. A lot of them are for
+            working with coding agents, so if that’s not your thing, skip ahead to <a href="#rest">everything else</a>.
+          </p>
+          <Contact />
+        </div>
       </header>
       {GROUPS.map((g) => (
-        <section key={g.id} className={g.id === 'first' ? 'group pictured' : 'group'} aria-labelledby={g.id}>
+        <section key={g.id} className="split" aria-labelledby={g.id}>
           <h2 id={g.id}>{g.title}</h2>
-          <ul>
+          <ul className={`list list-${g.id}`}>
             {projects
               .filter((p) => p.group === g.id)
-              .map((p) => (visuals[p.slug] ? <Pictured key={p.slug} project={p} /> : <Summary key={p.slug} project={p} />))}
+              .map((p) => (
+                <Item key={p.slug} project={p} />
+              ))}
           </ul>
         </section>
       ))}

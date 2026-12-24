@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource-variable/literata/wght.css';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import { Footer, TopBar } from '../components/Chrome';
@@ -48,7 +47,7 @@ const image = new URL(href(`og/${card}.png`), Astro.site).href;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <TopBar />
+    <TopBar home={card === 'home' && !noindex} />
     <slot />
     <Footer />
     <script>
