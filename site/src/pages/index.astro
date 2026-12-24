@@ -1,9 +1,19 @@
 ---
 import { Home } from '../components/Home';
 import Page from '../layouts/Page.astro';
+import { getEntry, render } from 'astro:content';
+import { href } from '../lib';
 import { site } from '../site.config.mjs';
+
+const list = await getEntry('blog', 'reading-list');
+if (!list) throw new Error('the reading list post is missing');
+const old = (await render(list)).headings.map((h) => h.slug);
 ---
 
 <Page title={site.title} description={site.description} card="home">
   <Home />
+  <script is:inline define:vars={{ old, target: href('blog/reading-list/') }}>
+    // Links into the reading list from when it was the whole site.
+    if (old.includes(location.hash.slice(1))) location.replace(target + location.hash);
+  </script>
 </Page>

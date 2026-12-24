@@ -19,9 +19,12 @@ export function TopBar({ home }: { home: boolean }) {
   return (
     <header className="wrap topbar">
       {home ? <span /> : <a href={href()}>{site.name}</a>}
-      <button type="button" id="theme" hidden>
-        Dark theme
-      </button>
+      <nav aria-label="Site">
+        <a href={href('blog/')}>Blog</a>
+        <button type="button" id="theme" hidden>
+          Dark theme
+        </button>
+      </nav>
     </header>
   );
 }

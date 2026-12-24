@@ -8,13 +8,14 @@ components to static HTML; no React runs in the browser.
 - Read `DESIGN.md` before changing the look, and its "Voice" section before
   changing any wording.
 - A project needs an entry in `site/src/data/projects.ts`. The array order is
-  the order on the home page and of the "Next on the list" links; `GROUPS` sets
+  the order on the home page and of the "Next" links; `GROUPS` sets
   the sections. `note` is the home page text and the link preview; `body` is the
   project page.
 - First person is the owner speaking. Never write a story, feeling, use or
   opinion that a repository or the owner has not stated.
 - Pictures live in `site/src/components/visuals.tsx`: `visuals` for project
-  pages, `previews` for the few on the home page. Use the project's own image
+  pages, `previews` for the home page. A project with a real
+  picture shows it in both. Use the project's own image
   first, with its light and dark versions and a phone version when the whole
   one is too small to read. Leave out logos, promotion cards and any measured
   claim without its limits. A project with nothing worth showing gets none.
@@ -36,6 +37,10 @@ components to static HTML; no React runs in the browser.
   `statusline-subset.woff2` holds only the glyphs that output uses.
 - After changing a project's name or note, run `pnpm build && pnpm og` and
   commit `site/public/og/`.
+- Blog posts are the owner's own text in `site/src/content/blog/*.md`: fix markup,
+  never wording. The dates are when each piece first appeared in the public
+  `reading-list` repo. `site/public/Interviews*.html` and the script in
+  `pages/index.astro` keep that site's old addresses working.
 - Never commit `site/src/styles/tokens.css`: the build generates it.
 
 ## Commands

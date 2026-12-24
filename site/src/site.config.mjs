@@ -5,8 +5,8 @@
 
 export const site = {
   name: 'Brandon Guest',
-  title: 'Brandon Guest: tools I’ve built',
-  description: 'A list of the tools I’ve built to make my life easier, with a short note on each.',
+  title: 'Brandon Guest',
+  description: 'I build tools to make my life easier, and other people’s too if I can.',
   repoUrl: 'https://github.com/bcmyguest/personal-blog',
   profileUrl: 'https://github.com/bcmyguest',
   linkedinUrl: 'https://www.linkedin.com/in/brandon-g-048aa411a',

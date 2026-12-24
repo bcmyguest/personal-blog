@@ -14,7 +14,11 @@ export function ProjectPage({ project }: { project: Project }) {
         </h1>
         <ul className="links">
           <li>
-            {project.repo ? <a href={project.repo}>{project.slug === 'templates' ? 'The repos on GitHub' : 'Code on GitHub'}</a> : <span>The code is private</span>}
+            {project.repo ? (
+              <a href={project.repo}>{project.slug === 'templates' ? 'The repos on GitHub' : 'Code on GitHub'}</a>
+            ) : (
+              <span>The code is private</span>
+            )}
           </li>
           {project.site && (
             <li>
@@ -37,10 +41,10 @@ export function ProjectPage({ project }: { project: Project }) {
         )}
         <nav className="next" aria-label="More projects">
           <p>
-            Next on the list: <a href={href(`projects/${next.slug}/`)}>{next.slug}</a>
+            Next: <a href={href(`projects/${next.slug}/`)}>{next.slug}</a>
           </p>
           <p>
-            <a href={href()}>Back to the whole list</a>
+            <a href={href()}>All projects</a>
           </p>
         </nav>
       </div>

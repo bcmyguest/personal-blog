@@ -25,6 +25,12 @@ for (const slug of slugs) {
   pages.push([slug, slug, description(html)]);
 }
 
+for (const slug of readdirSync(new URL('blog/', DIST))) {
+  const blog = slug === 'index.html';
+  const html = readFileSync(new URL(blog ? 'blog/index.html' : `blog/${slug}/index.html`, DIST), 'utf8');
+  pages.push([blog ? 'blog' : `blog-${slug}`, html.match(/<h1[^>]*>([^<]*)/)[1], description(html)]);
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROME, channel: process.env.CHROME ? undefined : 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const [name, title, line] of pages) {

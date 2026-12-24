@@ -1,7 +1,6 @@
 # personal-blog
 
-My site at [bcmyguest.com](https://bcmyguest.com): a list of the tools I've built,
-with a short note on each.
+My site at [bcmyguest.com](https://bcmyguest.com) with my projects and a blog.
 
 Built with React and [Astro](https://astro.build), which renders every page to
 static HTML. Started from
@@ -12,6 +11,7 @@ static HTML. Started from
 - `site/src/data/projects.ts`: the projects and their text.
 - `site/src/components/visuals.tsx`: pictures of the projects that have
   a real screen or a logo.
+- `site/src/content/blog/`: the blog posts.
 - `DESIGN.md`: how the site should look and sound.
 - `site/src/theme.yml`: light and dark colours.
 - `site/scripts/`: theme generator, link checker, link-preview images.

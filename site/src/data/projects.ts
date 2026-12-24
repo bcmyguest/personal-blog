@@ -41,7 +41,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'oncebitten',
-    note: 'You correct an agent, and a later session does the same thing again. This turns the correction into a rule. It’s pre-alpha. It works, but expect things to change.',
+    note: 'You correct an agent, and a later session does the same thing again. This turns the correction into a rule. It’s pre-alpha.',
     group: 'first',
     stack: 'Rust',
     started: 'November 2026',
@@ -55,14 +55,14 @@ export const projects: Project[] = [
   },
   {
     slug: 'HAL-Predictor',
-    note: 'Predicts the week’s NFL games, then learns from the results. I started it in 2017. It does a little better than a plain Elo rating, but don’t expect it to beat the betting line (sorry).',
+    note: 'Predicts the week’s NFL games, then learns from the results. I started it in 2017. From 2018 to 2024 the basic model picked about 63.8% of winners. A plain Elo rating picked about 63.1%.',
     group: 'first',
     stack: 'Python, Streamlit, Docker',
     started: 'September 2017',
     body: [
       'HAL rates each team’s attack and defence, predicts the next games, and adjusts the ratings once the scores are in.',
       'It’s easy to look smart about games that have already been played. To avoid that, I test it by replaying past seasons in order, and every game is predicted before its result is used.',
-      'From 2018 to 2024 the basic HAL model picked about 63.8% of winners. A plain Elo rating picked about 63.1%, so the gap is pretty small. That’s a test of one simple model, so please don’t use it to try to beat the betting line.',
+      'From 2018 to 2024 the basic HAL model picked about 63.8% of winners. A plain Elo rating picked about 63.1%, so the gap is small. HAL doesn’t beat the betting line.',
       'There’s a private site that shows each game’s win chance and projected score next to the betting line, and an email with the weekend’s picks goes out on Sunday morning.',
     ],
   },
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     body: [
       'You write the tickets, and wteam gives each one to a worker and then sends the result to a separate reviewer. If the review fails, the ticket goes back to the worker with the findings, otherwise it becomes a commit.',
       'Several pairs can run at once, and the messages between them are plain files you can read afterwards.',
-      'It isn’t cheap. In one run of each setup, on 34 small exercises with hidden tests, four Haiku workers with Sonnet reviewers passed 28 for $12.23, and one Sonnet session on its own passed 27 for $0.79. If the work is small, just use the one session.',
+      'In one run of each setup, on 34 small exercises with hidden tests, four Haiku workers with Sonnet reviewers passed 28 for $12.23, and one Sonnet session on its own passed 27 for $0.79. If the work is small, just use the one session.',
     ],
   },
   {
@@ -135,7 +135,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'personal-skills',
-    note: 'The skills I give my agents. There are more than 30, so take the ones you want and ignore the rest.',
+    note: 'The skills I give my agents. There are more than 30.',
     group: 'agents',
     stack: 'Markdown, with some Python and JavaScript checks',
     started: 'June 2026',
@@ -147,7 +147,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'skill-injector',
-    note: 'Finds the skill that fits your prompt. It helps if you have too many of them, but if you only have a few you can skip this one.',
+    note: 'Finds the skill that fits your prompt. It’s for when you have a lot of them installed.',
     group: 'agents',
     stack: 'Rust',
     started: 'June 2026',
@@ -172,20 +172,20 @@ export const projects: Project[] = [
   },
   {
     slug: 'opencode-clm',
-    note: 'An OpenCode plugin that lets the model edit its own context. Claude Code wrote it and I haven’t reviewed the code by hand, so be warned.',
+    note: 'An OpenCode plugin that lets the model edit its own context. Claude Code wrote it.',
     group: 'agents',
     stack: 'TypeScript',
     started: 'October 2026',
     repo: gh('opencode-clm'),
     body: [
       'When the context fills up, most tools pick what to drop, but this one leaves that up to the model. Before each request the conversation is written to a file, and the model can shorten, delete or rewrite parts of it. The session that OpenCode stores doesn’t change.',
-      'The idea isn’t mine. It’s a port of pi-clm by Emanuel Casco, which is based on the paper Context Language Models (arXiv 2609.37725).',
+      'It’s a port of pi-clm by Emanuel Casco, which is based on the paper Context Language Models (arXiv 2609.37725).',
       'Claude Code wrote the code and the docs, and I haven’t reviewed them by hand.',
     ],
   },
   {
     slug: 'config',
-    note: 'My Linux setup: Neovim, the shell and the tools around them. It’s built around my own setup, so read it before you run it.',
+    note: 'My Linux setup: Neovim, the shell and the tools around them.',
     group: 'setup',
     stack: 'Lua, Ansible, Neovim',
     started: 'November 2025',
@@ -233,7 +233,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'switchplinth',
-    note: 'Reads the decisions in your design docs and shows what would change if you had picked the other option. It’s a work in progress.',
+    note: 'Reads the decisions in your design docs and shows what would change if you had picked the other option.',
     group: 'rest',
     stack: 'Python, TypeScript, Qdrant, SQLite',
     started: 'October 2026',
@@ -242,12 +242,12 @@ export const projects: Project[] = [
     body: [
       'Design docs will usually tell you why a system uses Kafka, but not often what would be different without it.',
       'This reads the decision records and design notes in your repo and builds a map of the parts and the decisions behind them, with a link back to the passage each one came from. Pick a different option and you can see what changes. Your docs aren’t touched.',
-      'It’s a work in progress. The demo uses a mock extractor that was tuned for it, and I’ve only tested the version with a local model on small samples.',
+      'It’s a work in progress. The demo uses a mock extractor that was tuned for it, and the version with a local model has only been tested on small samples.',
     ],
   },
   {
     slug: 'openlayers-poc',
-    note: 'A map of emission sites and the areas that were observed. It’s a proof of concept, vibe coded, and all the data is made up.',
+    note: 'A map of emission sites and the areas that were observed. It’s a proof of concept with made-up data.',
     group: 'rest',
     stack: 'TypeScript, React, OpenLayers, Redux',
     started: 'August 2025',
@@ -259,7 +259,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'hindsights-benchmark',
-    note: 'Can an agent’s memory tell you where a fact came from? Mostly, but I only tried eight questions, so don’t read too much into it.',
+    note: 'Can an agent’s memory tell you where a fact came from? On eight test questions, Hindsight found the right source for six, and for all eight with a plain text search added.',
     group: 'open',
     stack: 'Python, LangGraph, Hindsight, MLflow',
     started: 'October 2026',
@@ -268,19 +268,19 @@ export const projects: Project[] = [
     body: [
       'If an agent remembers a number, can you check where it came from? In this one there are three separate memories, and the agent has to quote the source passage for every figure.',
       'With Hindsight on its own, it opened the right source for 6 of 8 questions. With a plain search over the source text added, it found all 8.',
-      'Eight questions is too few to say how accurate it really is, and the reports say so too. The repo’s own test data is made up.',
+      'Eight questions is too few to give an accuracy figure. The repo’s own test data is made up.',
     ],
   },
   {
     slug: 'jev-debugger',
-    note: 'Scores a whole codebase cheaply to work out where to look first for security bugs. I have no result to show for it yet.',
+    note: 'Scores a whole codebase cheaply to work out where to look first for security bugs. It’s still research.',
     group: 'open',
     stack: 'Python',
     started: 'September 2026',
     body: [
       'An agent looking for security bugs can’t find anything in the files it doesn’t open. So this splits a repo into small pieces and scores all of them with a cheap model. A large model then reads only the ones at the top, and has to point to the line behind anything it finds.',
       'It’s for checking code you’re allowed to test.',
-      'This is still research. The ranking hasn’t passed its own test on code it hadn’t seen before, so I can’t tell you that it works.',
+      'This is still research. The ranking hasn’t passed its own test on code it hadn’t seen before.',
     ],
   },
   {
@@ -290,7 +290,7 @@ export const projects: Project[] = [
     stack: 'Python, TypeScript',
     started: 'December 2026',
     body: [
-      'This is my entry for Physical-Engineering’s Last Exam, an engineering competition for AI agents. It’s still a work in progress and the competition is still open, so there’s not much to say about it here yet.',
+      'This is my entry for Physical-Engineering’s Last Exam, an engineering competition for AI agents. It’s a work in progress.',
     ],
   },
   {
@@ -301,7 +301,7 @@ export const projects: Project[] = [
     started: 'December 2026',
     body: [
       'It works a lot like HAL-Predictor. Events are replayed in date order, and each model has to make its forecast before it sees what happened. Two simple baselines run next to the models, and a report shows which models do better.',
-      'It’s a toy so far. The data is synthetic, so the results say nothing about real disasters.',
+      'The data is synthetic, so the results say nothing about real disasters.',
     ],
   },
 ];
