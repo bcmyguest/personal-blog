@@ -1,7 +1,19 @@
 import { href } from '../lib';
 import { GROUPS, projects, type Project } from '../data/projects';
 import { Contact } from './Chrome';
-import { Cookie, previews, StatusLines } from './visuals';
+import { Cookie, previews } from './visuals';
+
+const Preview = ({ slug }: { slug: string }) => {
+  const v = previews[slug];
+  return (
+    v && (
+      <figure className={`preview pre-${slug}${v.wide ? ' wide' : ''}`}>
+        {v.figure}
+        {v.caption && <figcaption>{v.caption}</figcaption>}
+      </figure>
+    )
+  );
+};
 
 const Item = ({ project }: { project: Project }) => (
   <li>
@@ -12,13 +24,7 @@ const Item = ({ project }: { project: Project }) => (
     <p>
       {project.note} {!project.repo && <span className="private">The code is private.</span>}
     </p>
-    {previews[project.slug] && <div className="preview">{previews[project.slug]}</div>}
-    {project.slug === 'powerline-claude' && (
-      <div className="bar">
-        <StatusLines width="wide" rows={1} />
-        <StatusLines width="narrow" rows={1} />
-      </div>
-    )}
+    <Preview slug={project.slug} />
   </li>
 );
 
@@ -28,10 +34,7 @@ export function Home() {
       <header className="split">
         <div className="intro">
           <h1>Brandon Guest</h1>
-          <p>
-            I build tools to make my life easier, and other people’s too if I can. This is a list of them with a short note on each. A lot of them are for
-            working with coding agents, so if that’s not your thing, skip ahead to <a href="#rest">everything else</a>.
-          </p>
+          <p>I build tools to make my life easier, and other people’s too if I can.</p>
           <Contact />
         </div>
       </header>

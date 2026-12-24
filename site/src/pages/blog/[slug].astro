@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { day, href } from '../../lib';
+import { site } from '../../site.config.mjs';
+
+export const getStaticPaths = async () => (await getCollection('blog')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Page title={`${post.data.title} | ${site.name}`} description={post.data.description} card={`blog-${post.id}`}>
+  <main id="main" class="wrap split project">
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="meta"><time datetime={day(post.data.date).iso}>{day(post.data.date).text}</time></p>
+    </header>
+    <article class="prose post">
+      <Content />
+      <p class="next"><a href={href('blog/')}>All posts</a></p>
+    </article>
+  </main>
+</Page>

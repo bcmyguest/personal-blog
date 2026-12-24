@@ -123,6 +123,10 @@ figcaption,
   align-items: center;
   min-height: 72px;
 }
+.topbar nav {
+  display: flex;
+  gap: 24px;
+}
 .topbar a,
 .topbar button,
 .contact a,
@@ -203,9 +207,6 @@ section h2 {
   position: absolute;
   inset: -8px 0;
 }
-.bar {
-  margin-top: 8px;
-}
 
 /* Project page */
 .project {
@@ -271,18 +272,95 @@ figure video,
   margin-top: 16px;
 }
 .preview {
-  max-width: 400px;
-  margin: 12px 0 8px;
+  margin: 16px 0 32px;
 }
 .preview img {
   width: 100%;
-  aspect-ratio: 5 / 3;
-  object-fit: cover;
-  object-position: top left;
 }
-.preview small {
+/* On phones .wide has no margin column to use. */
+@media (min-width: 761px) {
+  .preview.wide {
+    margin-left: calc(-184px - 48px);
+  }
+}
+.pre-temmo,
+.pre-oncebitten {
+  max-width: 440px;
+}
+figure > * + * {
+  margin-top: 16px;
+}
+.fig-switchplinth > img {
+  width: 480px;
+}
+
+/* Blog */
+.posts {
+  margin-top: 24px;
+}
+.posts .split {
+  align-items: baseline;
+}
+.posts time {
   color: var(--c-muted);
-  font-size: 14px;
+  font-size: 16px;
+}
+.posts h2 {
+  color: inherit;
+  font-size: 20px;
+  font-weight: 700;
+}
+.posts h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.post h2 {
+  margin-top: 40px;
+  color: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.post h3 {
+  margin-top: 28px;
+}
+.post :is(p, ul, ol, table) {
+  margin-top: 14px;
+}
+.post :is(ul, ol) {
+  padding-left: 24px;
+  list-style: disc;
+}
+.post ol {
+  list-style: decimal;
+}
+.post li {
+  margin-top: 8px;
+}
+.post li > :is(p, ul) {
+  margin-top: 4px;
+}
+.post a {
+  overflow-wrap: anywhere;
+}
+/* Each row stacks: the resource cells hold long bare links. */
+.post :is(table, tbody, tr, td) {
+  display: block;
+}
+.post thead {
+  display: none;
+}
+.post tr {
+  padding-block: 14px;
+  border-top: 1px solid var(--c-line);
+}
+.post td {
+  padding: 0;
+  text-align: left !important;
+}
+.post td:first-child {
+  font-weight: 700;
 }
 .pair {
   display: grid;
@@ -341,10 +419,10 @@ figure video,
 
 /* The home page column is too narrow for the long bar here. */
 @media (max-width: 850px) {
-  .bar .sl-wide {
+  .preview .sl-wide {
     display: none;
   }
-  .bar .sl-narrow {
+  .preview .sl-narrow {
     display: grid;
   }
 }

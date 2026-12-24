@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { day, href } from '../../lib';
+import { site } from '../../site.config.mjs';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title));
+---
+
+<Page title={`Blog | ${site.name}`} description="Books, and some advice on interviews." card="blog">
+  <main id="main" class="wrap">
+    <div class="split">
+      <div class="intro"><h1>Blog</h1></div>
+    </div>
+    <ul class="posts">
+      {
+        posts.map((post) => (
+          <li class="split">
+            <time datetime={day(post.data.date).iso}>{day(post.data.date).text}</time>
+            <h2>
+              <a href={href(`blog/${post.id}/`)}>{post.data.title}</a>
+            </h2>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Page>
