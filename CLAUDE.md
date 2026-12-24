@@ -28,7 +28,7 @@ components to static HTML; no React runs in the browser.
   The HAL picture is a crop of its public-safe games page, with the owner's
   approval; never show the people's picks, email or other tabs.
   Give no accuracy figure for HAL and no comparison with the betting line, in
-  text or in a picture.
+  text or in a picture. The teams' own records on the cards may stay.
 - Describe only what the project's own docs or code support, and keep the scope
   of every number.
 - Four private projects are named with the owner's approval: `jev-debugger`,

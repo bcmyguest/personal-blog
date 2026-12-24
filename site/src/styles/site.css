@@ -491,6 +491,10 @@ figcaption,
   .next {
     margin-left: 0;
   }
+  .plate > .trio {
+    grid-template-columns: minmax(0, 300px);
+    justify-content: center;
+  }
   .prose {
     margin-top: 24px;
   }
@@ -575,8 +579,7 @@ figcaption,
   .page figure {
     margin-top: 32px;
   }
-  .plate > .pair,
-  .plate > .trio {
+  .plate > .pair {
     grid-template-columns: minmax(0, 300px);
     justify-content: center;
   }

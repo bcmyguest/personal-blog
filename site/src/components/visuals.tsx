@@ -209,7 +209,7 @@ export const visuals: Partial<Record<string, Visual>> = {
   },
   oncebitten: {
     figure: flow,
-    caption: 'What happens when a mistake shows up again. In the replay step, the draft rule gets tried on examples before anyone relies on it.',
+    caption: 'What happens when a mistake shows up again. The replay step tries the draft rule on some examples first, to see whether it works.',
   },
   wteam: { figure: wteamLoop },
   openmem: {
@@ -261,7 +261,7 @@ export const visuals: Partial<Record<string, Visual>> = {
         </div>
       </>
     ),
-    caption: 'This is the sample food delivery project. After the recordings, there’s the list of what changes when you pick SQS instead of Kafka, and how your docs get turned into decisions.',
+    caption: 'This is the sample food delivery project. Below the recordings you can see what changes when you pick SQS instead of Kafka, and how it gets the decisions out of your docs.',
   },
   'powerline-claude': {
     figure: (
